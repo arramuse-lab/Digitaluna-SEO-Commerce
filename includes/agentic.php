@@ -9,7 +9,7 @@
  * - Declarative WebMCP attributes on the primary search form and comment form
  * - Progressive-enhancement Imperative WebMCP get_page_summary browser tool
  *
- * @package Senja_Store_Companion
+ * @package Arramuse_Companion_For_Senja_Store
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,35 +19,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Output ARD manifest discovery link in the document head.
  */
-function senja_companion_ard_head_link() {
+function arramuse_senja_ard_head_link() {
 	echo '<link rel="ard" href="' . esc_url( home_url( '/.well-known/ard.json' ) ) . '">' . "\n";
 }
-add_action( 'wp_head', 'senja_companion_ard_head_link', 4 );
+add_action( 'wp_head', 'arramuse_senja_ard_head_link', 4 );
 
 /**
  * Enqueue the progressive-enhancement Imperative WebMCP script.
  */
-function senja_companion_enqueue_webmcp_script() {
+function arramuse_senja_enqueue_webmcp_script() {
 	wp_enqueue_script(
-		'senja-companion-webmcp',
-		SENJA_COMPANION_URL . 'assets/js/webmcp.js',
+		'arramuse-senja-webmcp',
+		ARRAMUSE_SENJA_URL . 'assets/js/webmcp.js',
 		array(),
-		SENJA_COMPANION_VERSION,
+		ARRAMUSE_SENJA_VERSION,
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',
 		)
 	);
 	$config = array(
-		'commentDescription' => __( 'Submit a reader comment on the current article (requires user confirmation)', 'senja-store-companion' ),
+		'commentDescription' => __( 'Submit a reader comment on the current article (requires user confirmation)', 'arramuse-companion-for-senja-store' ),
 	);
 	wp_add_inline_script(
-		'senja-companion-webmcp',
-		'window.senjaCompanionWebMCP = ' . wp_json_encode( $config ) . ';',
+		'arramuse-senja-webmcp',
+		'window.arramuseSenjaWebMCP = ' . wp_json_encode( $config ) . ';',
 		'before'
 	);
 }
-add_action( 'wp_enqueue_scripts', 'senja_companion_enqueue_webmcp_script' );
+add_action( 'wp_enqueue_scripts', 'arramuse_senja_enqueue_webmcp_script' );
 
 /**
  * Escape Markdown link label brackets so titles cannot break Markdown links.
@@ -55,8 +55,8 @@ add_action( 'wp_enqueue_scripts', 'senja_companion_enqueue_webmcp_script' );
  * @param string $label Link label.
  * @return string
  */
-function senja_companion_escape_md_label( $label ) {
-	return str_replace( array( '[', ']' ), array( '\[', '\]' ), senja_companion_clean_plain_text( $label ) );
+function arramuse_senja_escape_md_label( $label ) {
+	return str_replace( array( '[', ']' ), array( '\[', '\]' ), arramuse_senja_clean_plain_text( $label ) );
 }
 
 /**
@@ -65,7 +65,7 @@ function senja_companion_escape_md_label( $label ) {
  * @param string $request_uri Raw request URI.
  * @return string|null Relative path starting with '/', or null if outside home prefix.
  */
-function senja_companion_resolve_relative_path( $request_uri ) {
+function arramuse_senja_resolve_relative_path( $request_uri ) {
 	$path        = (string) wp_parse_url( $request_uri, PHP_URL_PATH );
 	$home_path   = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 	$home_prefix = rtrim( $home_path, '/' );
@@ -85,39 +85,39 @@ function senja_companion_resolve_relative_path( $request_uri ) {
 /**
  * Serve dynamic /llms.txt and /.well-known/ard.json endpoints cleanly.
  */
-function senja_companion_serve_agentic_endpoints() {
+function arramuse_senja_serve_agentic_endpoints() {
 	if ( is_admin() || ! isset( $_SERVER['REQUEST_URI'] ) ) {
 		return;
 	}
 
 	$request_uri = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
-	$rel_path    = senja_companion_resolve_relative_path( $request_uri );
+	$rel_path    = arramuse_senja_resolve_relative_path( $request_uri );
 	if ( null === $rel_path ) {
 		return;
 	}
 
 	if ( '/llms.txt' === $rel_path ) {
-		senja_companion_output_llms_txt();
+		arramuse_senja_output_llms_txt();
 		exit;
 	}
 
 	if ( '/.well-known/ard.json' === $rel_path ) {
-		senja_companion_output_ard_json();
+		arramuse_senja_output_ard_json();
 		exit;
 	}
 }
-add_action( 'parse_request', 'senja_companion_serve_agentic_endpoints', 1 );
+add_action( 'parse_request', 'arramuse_senja_serve_agentic_endpoints', 1 );
 
 /**
  * Render a spec-compliant /llms.txt Markdown summary for AI agents.
  */
-function senja_companion_output_llms_txt() {
-	$cached = get_transient( 'senja_companion_llms_txt' );
+function arramuse_senja_output_llms_txt() {
+	$cached = get_transient( 'arramuse_senja_llms_txt' );
 	if ( false === $cached ) {
-		$site_name = senja_companion_clean_plain_text( get_bloginfo( 'name' ) );
-		$site_desc = senja_companion_clean_plain_text( get_bloginfo( 'description', 'display' ) );
+		$site_name = arramuse_senja_clean_plain_text( get_bloginfo( 'name' ) );
+		$site_desc = arramuse_senja_clean_plain_text( get_bloginfo( 'description', 'display' ) );
 		if ( '' === $site_desc ) {
-			$site_desc = __( 'Clean WooCommerce storefront and editorial site powered by Senja Store.', 'senja-store-companion' );
+			$site_desc = __( 'Clean WooCommerce storefront and editorial site powered by Senja Store.', 'arramuse-companion-for-senja-store' );
 		}
 
 		$lines   = array();
@@ -140,10 +140,10 @@ function senja_companion_output_llms_txt() {
 				continue;
 			}
 			$excerpt = has_excerpt( $page )
-				? senja_companion_clean_plain_text( get_the_excerpt( $page ) )
-				: wp_trim_words( senja_companion_clean_plain_text( strip_shortcodes( $page->post_content ) ), 18 );
+				? arramuse_senja_clean_plain_text( get_the_excerpt( $page ) )
+				: wp_trim_words( arramuse_senja_clean_plain_text( strip_shortcodes( $page->post_content ) ), 18, '...' );
 			$suffix  = '' !== $excerpt ? ': ' . $excerpt : '';
-			$lines[] = '- [' . senja_companion_escape_md_label( $page->post_title ) . '](' . get_permalink( $page ) . ')' . $suffix;
+			$lines[] = '- [' . arramuse_senja_escape_md_label( $page->post_title ) . '](' . get_permalink( $page ) . ')' . $suffix;
 		}
 
 		if ( class_exists( 'WooCommerce' ) ) {
@@ -171,8 +171,8 @@ function senja_companion_output_llms_txt() {
 				foreach ( $cats as $cat ) {
 					$link = get_term_link( $cat );
 					if ( ! is_wp_error( $link ) ) {
-						$cat_name = senja_companion_clean_plain_text( $cat->name );
-						$lines[]  = '- [Category: ' . senja_companion_escape_md_label( $cat_name ) . '](' . $link . '): Products in the ' . $cat_name . ' category.';
+						$cat_name = arramuse_senja_clean_plain_text( $cat->name );
+						$lines[]  = '- [Category: ' . arramuse_senja_escape_md_label( $cat_name ) . '](' . $link . '): Products in the ' . $cat_name . ' category.';
 					}
 				}
 			}
@@ -192,10 +192,10 @@ function senja_companion_output_llms_txt() {
 			$lines[] = '';
 			foreach ( $recent_posts as $post ) {
 				$summary = has_excerpt( $post )
-					? senja_companion_clean_plain_text( get_the_excerpt( $post ) )
-					: wp_trim_words( senja_companion_clean_plain_text( strip_shortcodes( $post->post_content ) ), 20 );
+					? arramuse_senja_clean_plain_text( get_the_excerpt( $post ) )
+					: wp_trim_words( arramuse_senja_clean_plain_text( strip_shortcodes( $post->post_content ) ), 20, '...' );
 				$suffix  = '' !== $summary ? ': ' . $summary : '';
-				$lines[] = '- [' . senja_companion_escape_md_label( $post->post_title ) . '](' . get_permalink( $post ) . ')' . $suffix;
+				$lines[] = '- [' . arramuse_senja_escape_md_label( $post->post_title ) . '](' . get_permalink( $post ) . ')' . $suffix;
 			}
 		}
 
@@ -208,7 +208,7 @@ function senja_companion_output_llms_txt() {
 		$lines[] = '';
 
 		$cached = implode( "\n", $lines );
-		set_transient( 'senja_companion_llms_txt', $cached, HOUR_IN_SECONDS );
+		set_transient( 'arramuse_senja_llms_txt', $cached, HOUR_IN_SECONDS );
 	}
 
 	status_header( 200 );
@@ -221,16 +221,16 @@ function senja_companion_output_llms_txt() {
 /**
  * Render an ARD v0.91 compliant /.well-known/ard.json manifest.
  */
-function senja_companion_output_ard_json() {
+function arramuse_senja_output_ard_json() {
 	$host = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
 	if ( '' === $host || false === strpos( $host, '.' ) ) {
 		$host = 'example.invalid';
 	}
 
-	$site_name = senja_companion_clean_plain_text( get_bloginfo( 'name' ) );
-	$site_desc = senja_companion_clean_plain_text( get_bloginfo( 'description', 'display' ) );
+	$site_name = arramuse_senja_clean_plain_text( get_bloginfo( 'name' ) );
+	$site_desc = arramuse_senja_clean_plain_text( get_bloginfo( 'description', 'display' ) );
 	if ( '' === $site_desc ) {
-		$site_desc = __( 'Online storefront and editorial site built with Senja Store.', 'senja-store-companion' );
+		$site_desc = __( 'Online storefront and editorial site built with Senja Store.', 'arramuse-companion-for-senja-store' );
 	}
 
 	$manifest = array(
@@ -264,19 +264,19 @@ function senja_companion_output_ard_json() {
 /**
  * Invalidate cached /llms.txt whenever content, taxonomy, or site settings change.
  */
-function senja_companion_flush_llms_cache() {
-	delete_transient( 'senja_companion_llms_txt' );
+function arramuse_senja_flush_llms_cache() {
+	delete_transient( 'arramuse_senja_llms_txt' );
 }
-add_action( 'save_post', 'senja_companion_flush_llms_cache' );
-add_action( 'deleted_post', 'senja_companion_flush_llms_cache' );
-add_action( 'trashed_post', 'senja_companion_flush_llms_cache' );
-add_action( 'untrashed_post', 'senja_companion_flush_llms_cache' );
-add_action( 'customize_save_after', 'senja_companion_flush_llms_cache' );
-add_action( 'update_option_blogname', 'senja_companion_flush_llms_cache' );
-add_action( 'update_option_blogdescription', 'senja_companion_flush_llms_cache' );
-add_action( 'created_product_cat', 'senja_companion_flush_llms_cache' );
-add_action( 'edited_product_cat', 'senja_companion_flush_llms_cache' );
-add_action( 'delete_product_cat', 'senja_companion_flush_llms_cache' );
+add_action( 'save_post', 'arramuse_senja_flush_llms_cache' );
+add_action( 'deleted_post', 'arramuse_senja_flush_llms_cache' );
+add_action( 'trashed_post', 'arramuse_senja_flush_llms_cache' );
+add_action( 'untrashed_post', 'arramuse_senja_flush_llms_cache' );
+add_action( 'customize_save_after', 'arramuse_senja_flush_llms_cache' );
+add_action( 'update_option_blogname', 'arramuse_senja_flush_llms_cache' );
+add_action( 'update_option_blogdescription', 'arramuse_senja_flush_llms_cache' );
+add_action( 'created_product_cat', 'arramuse_senja_flush_llms_cache' );
+add_action( 'edited_product_cat', 'arramuse_senja_flush_llms_cache' );
+add_action( 'delete_product_cat', 'arramuse_senja_flush_llms_cache' );
 
 /**
  * Annotate the first rendered search form on a page with Declarative WebMCP attributes.
@@ -287,7 +287,7 @@ add_action( 'delete_product_cat', 'senja_companion_flush_llms_cache' );
  * @param string $form Rendered search form HTML.
  * @return string
  */
-function senja_companion_webmcp_search_form( $form ) {
+function arramuse_senja_webmcp_search_form( $form ) {
 	static $rendered_count = 0;
 
 	if ( ! is_string( $form ) || '' === $form ) {
@@ -302,7 +302,7 @@ function senja_companion_webmcp_search_form( $form ) {
 
 	$form_attrs = sprintf(
 		' toolname="search_store" tooldescription="%s" toolautosubmit',
-		esc_attr__( 'Search products and articles across the store by keyword', 'senja-store-companion' )
+		esc_attr__( 'Search products and articles across the store by keyword', 'arramuse-companion-for-senja-store' )
 	);
 	$updated    = preg_replace_callback(
 		'/(<form\b[^>]*)(>)/i',
@@ -318,7 +318,7 @@ function senja_companion_webmcp_search_form( $form ) {
 
 	$input_attrs = sprintf(
 		' toolparamtitle="query" toolparamdescription="%s"',
-		esc_attr__( 'Keyword or product name to search for', 'senja-store-companion' )
+		esc_attr__( 'Keyword or product name to search for', 'arramuse-companion-for-senja-store' )
 	);
 	$updated     = preg_replace_callback(
 		'/(<input\b[^>]*\bname=(["\'])s\2[^>]*)(\/?>)/i',
@@ -337,7 +337,7 @@ function senja_companion_webmcp_search_form( $form ) {
 
 	return $form;
 }
-add_filter( 'get_search_form', 'senja_companion_webmcp_search_form', 20 );
+add_filter( 'get_search_form', 'arramuse_senja_webmcp_search_form', 20 );
 
 /**
  * Add Declarative WebMCP toolparamdescription metadata to WordPress comment form inputs.
@@ -345,11 +345,11 @@ add_filter( 'get_search_form', 'senja_companion_webmcp_search_form', 20 );
  * @param array $defaults Default comment form arguments.
  * @return array
  */
-function senja_companion_webmcp_comment_form_defaults( $defaults ) {
+function arramuse_senja_webmcp_comment_form_defaults( $defaults ) {
 	if ( isset( $defaults['comment_field'] ) ) {
 		$defaults['comment_field'] = str_replace(
 			'<textarea ',
-			'<textarea toolparamdescription="' . esc_attr__( 'The text of your comment on this post', 'senja-store-companion' ) . '" ',
+			'<textarea toolparamdescription="' . esc_attr__( 'The text of your comment on this post', 'arramuse-companion-for-senja-store' ) . '" ',
 			$defaults['comment_field']
 		);
 	}
@@ -357,18 +357,18 @@ function senja_companion_webmcp_comment_form_defaults( $defaults ) {
 		if ( isset( $defaults['fields']['author'] ) ) {
 			$defaults['fields']['author'] = str_replace(
 				'<input ',
-				'<input toolparamdescription="' . esc_attr__( 'Your display name for the comment', 'senja-store-companion' ) . '" ',
+				'<input toolparamdescription="' . esc_attr__( 'Your display name for the comment', 'arramuse-companion-for-senja-store' ) . '" ',
 				$defaults['fields']['author']
 			);
 		}
 		if ( isset( $defaults['fields']['email'] ) ) {
 			$defaults['fields']['email'] = str_replace(
 				'<input ',
-				'<input toolparamdescription="' . esc_attr__( 'Your email address (not published)', 'senja-store-companion' ) . '" ',
+				'<input toolparamdescription="' . esc_attr__( 'Your email address (not published)', 'arramuse-companion-for-senja-store' ) . '" ',
 				$defaults['fields']['email']
 			);
 		}
 	}
 	return $defaults;
 }
-add_filter( 'comment_form_defaults', 'senja_companion_webmcp_comment_form_defaults' );
+add_filter( 'comment_form_defaults', 'arramuse_senja_webmcp_comment_form_defaults' );

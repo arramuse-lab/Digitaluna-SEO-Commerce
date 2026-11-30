@@ -8,7 +8,7 @@
  * - Downloadable JSON example template
  * - Quick link to Liquid Glass & Colour Customizer options
  *
- * @package Senja_Store_Companion
+ * @package Arramuse_Companion_For_Senja_Store
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,16 +18,58 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Register the Appearance > Senja Store Importer admin page.
  */
-function senja_companion_add_admin_menu() {
+function arramuse_senja_add_admin_menu() {
 	add_theme_page(
-		esc_html__( 'Senja Store Importer', 'senja-store-companion' ),
-		esc_html__( 'Senja Store Importer', 'senja-store-companion' ),
+		esc_html__( 'Senja Store Importer', 'arramuse-companion-for-senja-store' ),
+		esc_html__( 'Senja Store Importer', 'arramuse-companion-for-senja-store' ),
 		'edit_theme_options',
-		'senja-store-importer',
-		'senja_companion_render_admin_page'
+		'arramuse-senja-importer',
+		'arramuse_senja_render_admin_page'
 	);
 }
-add_action( 'admin_menu', 'senja_companion_add_admin_menu' );
+add_action( 'admin_menu', 'arramuse_senja_add_admin_menu' );
+
+/**
+ * Sanitize the optional module toggles.
+ *
+ * @param mixed $input Raw submitted value.
+ * @return array
+ */
+function arramuse_senja_sanitize_modules( $input ) {
+	$input     = is_array( $input ) ? $input : array();
+	$sanitized = array();
+	foreach ( array_keys( arramuse_senja_module_defaults() ) as $key ) {
+		$sanitized[ $key ] = ! empty( $input[ $key ] );
+	}
+	return $sanitized;
+}
+
+/**
+ * Register the optional module settings.
+ */
+function arramuse_senja_register_settings() {
+	register_setting(
+		'arramuse_senja_settings',
+		'arramuse_senja_modules',
+		array(
+			'type'              => 'array',
+			'sanitize_callback' => 'arramuse_senja_sanitize_modules',
+			'default'           => arramuse_senja_module_defaults(),
+			'show_in_rest'      => false,
+		)
+	);
+}
+add_action( 'admin_init', 'arramuse_senja_register_settings' );
+
+/**
+ * Allow users who can access the importer page to save module settings.
+ *
+ * @return string
+ */
+function arramuse_senja_settings_capability() {
+	return 'edit_theme_options';
+}
+add_filter( 'option_page_capability_arramuse_senja_settings', 'arramuse_senja_settings_capability' );
 
 /**
  * Sanitize checkbox value.
@@ -35,7 +77,7 @@ add_action( 'admin_menu', 'senja_companion_add_admin_menu' );
  * @param mixed $checked Input value.
  * @return bool
  */
-function senja_companion_sanitize_checkbox( $checked ) {
+function arramuse_senja_sanitize_checkbox( $checked ) {
 	return ! empty( $checked );
 }
 
@@ -45,7 +87,7 @@ function senja_companion_sanitize_checkbox( $checked ) {
  * @param mixed $color Input colour.
  * @return string
  */
-function senja_companion_sanitize_hex_color( $color ) {
+function arramuse_senja_sanitize_hex_color( $color ) {
 	if ( function_exists( 'senja_store_sanitize_hex_color' ) ) {
 		return senja_store_sanitize_hex_color( $color );
 	}
@@ -59,7 +101,7 @@ function senja_companion_sanitize_hex_color( $color ) {
  * @param mixed $color Input colour.
  * @return string
  */
-function senja_companion_sanitize_glass_color( $color ) {
+function arramuse_senja_sanitize_glass_color( $color ) {
 	if ( function_exists( 'senja_store_sanitize_glass_color' ) ) {
 		return senja_store_sanitize_glass_color( $color );
 	}
@@ -73,7 +115,7 @@ function senja_companion_sanitize_glass_color( $color ) {
  * @param mixed $color Input colour.
  * @return string
  */
-function senja_companion_sanitize_glass_secondary_color( $color ) {
+function arramuse_senja_sanitize_glass_secondary_color( $color ) {
 	if ( function_exists( 'senja_store_sanitize_glass_secondary_color' ) ) {
 		return senja_store_sanitize_glass_secondary_color( $color );
 	}
@@ -87,7 +129,7 @@ function senja_companion_sanitize_glass_secondary_color( $color ) {
  * @param mixed $preset Preset identifier.
  * @return string
  */
-function senja_companion_sanitize_glass_preset( $preset ) {
+function arramuse_senja_sanitize_glass_preset( $preset ) {
 	if ( function_exists( 'senja_store_sanitize_glass_preset' ) ) {
 		return senja_store_sanitize_glass_preset( $preset );
 	}
@@ -102,7 +144,7 @@ function senja_companion_sanitize_glass_preset( $preset ) {
  * @param mixed $value Input opacity percentage.
  * @return int
  */
-function senja_companion_sanitize_glass_opacity( $value ) {
+function arramuse_senja_sanitize_glass_opacity( $value ) {
 	if ( function_exists( 'senja_store_sanitize_glass_opacity' ) ) {
 		return senja_store_sanitize_glass_opacity( $value );
 	}
@@ -115,7 +157,7 @@ function senja_companion_sanitize_glass_opacity( $value ) {
  * @param mixed $value Input blur radius.
  * @return int
  */
-function senja_companion_sanitize_glass_blur( $value ) {
+function arramuse_senja_sanitize_glass_blur( $value ) {
 	if ( function_exists( 'senja_store_sanitize_glass_blur' ) ) {
 		return senja_store_sanitize_glass_blur( $value );
 	}
@@ -128,7 +170,7 @@ function senja_companion_sanitize_glass_blur( $value ) {
  * @param string $path Absolute local file path.
  * @return string|false File contents or false on failure.
  */
-function senja_companion_read_local_file( $path ) {
+function arramuse_senja_read_local_file( $path ) {
 	if ( ! is_string( $path ) || '' === $path || ! file_exists( $path ) || ! is_readable( $path ) ) {
 		return false;
 	}
@@ -150,14 +192,14 @@ function senja_companion_read_local_file( $path ) {
  *
  * @return int Attachment ID or 0 on failure.
  */
-function senja_companion_get_demo_placeholder_attachment_id() {
-	$existing_id = absint( get_option( 'senja_companion_placeholder_attachment_id', 0 ) );
+function arramuse_senja_get_demo_placeholder_attachment_id() {
+	$existing_id = absint( get_option( 'arramuse_senja_placeholder_attachment_id', 0 ) );
 	if ( $existing_id > 0 && function_exists( 'wp_attachment_is_image' ) && wp_attachment_is_image( $existing_id ) ) {
 		return $existing_id;
 	}
 
 	$source   = get_template_directory() . '/assets/images/placeholder.jpg';
-	$contents = senja_companion_read_local_file( $source );
+	$contents = arramuse_senja_read_local_file( $source );
 	if ( false === $contents ) {
 		return 0;
 	}
@@ -171,7 +213,7 @@ function senja_companion_get_demo_placeholder_attachment_id() {
 	$attachment_id = wp_insert_attachment(
 		array(
 			'post_mime_type' => ! empty( $filetype['type'] ) ? $filetype['type'] : 'image/jpeg',
-			'post_title'     => __( 'Senja Store Example Image', 'senja-store-companion' ),
+			'post_title'     => __( 'Senja Store Example Image', 'arramuse-companion-for-senja-store' ),
 			'post_content'   => '',
 			'post_status'    => 'inherit',
 		),
@@ -189,7 +231,7 @@ function senja_companion_get_demo_placeholder_attachment_id() {
 	if ( is_array( $metadata ) ) {
 		wp_update_attachment_metadata( $attachment_id, $metadata );
 	}
-	update_option( 'senja_companion_placeholder_attachment_id', (int) $attachment_id, false );
+	update_option( 'arramuse_senja_placeholder_attachment_id', (int) $attachment_id, false );
 
 	return (int) $attachment_id;
 }
@@ -200,30 +242,30 @@ function senja_companion_get_demo_placeholder_attachment_id() {
  * @param array $settings Key/value map of theme_mods.
  * @return int Number of applied theme options.
  */
-function senja_companion_import_customizer_settings( $settings ) {
+function arramuse_arramuse_senja_import_customizer_settings( $settings ) {
 	if ( ! is_array( $settings ) ) {
 		return 0;
 	}
 
 	$sanitizers = array(
-		'senja_hero_show'            => 'senja_companion_sanitize_checkbox',
+		'senja_hero_show'            => 'arramuse_senja_sanitize_checkbox',
 		'senja_hero_title'           => 'sanitize_text_field',
 		'senja_hero_subtitle'        => 'sanitize_textarea_field',
 		'senja_hero_button_text'     => 'sanitize_text_field',
 		'senja_hero_button_url'      => 'esc_url_raw',
-		'senja_primary_color'        => 'senja_companion_sanitize_hex_color',
-		'senja_glass_preset'         => 'senja_companion_sanitize_glass_preset',
-		'senja_glass_tint_color'     => 'senja_companion_sanitize_glass_color',
-		'senja_glass_glow_primary'   => 'senja_companion_sanitize_hex_color',
-		'senja_glass_glow_secondary' => 'senja_companion_sanitize_glass_secondary_color',
-		'senja_glass_opacity'        => 'senja_companion_sanitize_glass_opacity',
-		'senja_glass_blur'           => 'senja_companion_sanitize_glass_blur',
+		'senja_primary_color'        => 'arramuse_senja_sanitize_hex_color',
+		'senja_glass_preset'         => 'arramuse_senja_sanitize_glass_preset',
+		'senja_glass_tint_color'     => 'arramuse_senja_sanitize_glass_color',
+		'senja_glass_glow_primary'   => 'arramuse_senja_sanitize_hex_color',
+		'senja_glass_glow_secondary' => 'arramuse_senja_sanitize_glass_secondary_color',
+		'senja_glass_opacity'        => 'arramuse_senja_sanitize_glass_opacity',
+		'senja_glass_blur'           => 'arramuse_senja_sanitize_glass_blur',
 		'senja_announcement_text'    => 'sanitize_text_field',
-		'senja_show_categories'      => 'senja_companion_sanitize_checkbox',
-		'senja_show_products'        => 'senja_companion_sanitize_checkbox',
-		'senja_show_promos'          => 'senja_companion_sanitize_checkbox',
-		'senja_show_trust'           => 'senja_companion_sanitize_checkbox',
-		'senja_show_blog'            => 'senja_companion_sanitize_checkbox',
+		'senja_show_categories'      => 'arramuse_senja_sanitize_checkbox',
+		'senja_show_products'        => 'arramuse_senja_sanitize_checkbox',
+		'senja_show_promos'          => 'arramuse_senja_sanitize_checkbox',
+		'senja_show_trust'           => 'arramuse_senja_sanitize_checkbox',
+		'senja_show_blog'            => 'arramuse_senja_sanitize_checkbox',
 	);
 
 	$applied = 0;
@@ -245,7 +287,7 @@ function senja_companion_import_customizer_settings( $settings ) {
  * @param string $post_type Post type.
  * @return int Existing post ID or 0.
  */
-function senja_companion_find_post_by_slug( $slug, $post_type ) {
+function arramuse_senja_find_post_by_slug( $slug, $post_type ) {
 	if ( '' === $slug ) {
 		return 0;
 	}
@@ -268,9 +310,9 @@ function senja_companion_find_post_by_slug( $slug, $post_type ) {
  * @param array $options Flags: import_pages, import_posts, import_products, import_customizer.
  * @return array|WP_Error Summary counts on success, or WP_Error on invalid data.
  */
-function senja_companion_import_example_payload( $data, $options = array() ) {
+function arramuse_senja_import_example_payload( $data, $options = array() ) {
 	if ( ! is_array( $data ) ) {
-		return new WP_Error( 'senja_invalid_payload', __( 'The example content file must contain a valid JSON object.', 'senja-store-companion' ) );
+		return new WP_Error( 'arramuse_senja_invalid_payload', __( 'The example content file must contain a valid JSON object.', 'arramuse-companion-for-senja-store' ) );
 	}
 
 	$defaults = array(
@@ -293,7 +335,7 @@ function senja_companion_import_example_payload( $data, $options = array() ) {
 
 	$thumb_id = 0;
 	if ( ( ! empty( $opts['import_posts'] ) && ! empty( $data['posts'] ) ) || ( ! empty( $opts['import_products'] ) && ! empty( $data['products'] ) && class_exists( 'WooCommerce' ) ) ) {
-		$thumb_id = senja_companion_get_demo_placeholder_attachment_id();
+		$thumb_id = arramuse_senja_get_demo_placeholder_attachment_id();
 	}
 
 	// Import pages.
@@ -304,7 +346,7 @@ function senja_companion_import_example_payload( $data, $options = array() ) {
 			}
 			$title = sanitize_text_field( (string) $item['title'] );
 			$slug  = ! empty( $item['slug'] ) ? sanitize_title( (string) $item['slug'] ) : sanitize_title( $title );
-			if ( senja_companion_find_post_by_slug( $slug, 'page' ) > 0 ) {
+			if ( arramuse_senja_find_post_by_slug( $slug, 'page' ) > 0 ) {
 				++$summary['pages_skipped'];
 				continue;
 			}
@@ -333,7 +375,7 @@ function senja_companion_import_example_payload( $data, $options = array() ) {
 			}
 			$title = sanitize_text_field( (string) $item['title'] );
 			$slug  = ! empty( $item['slug'] ) ? sanitize_title( (string) $item['slug'] ) : sanitize_title( $title );
-			if ( senja_companion_find_post_by_slug( $slug, 'post' ) > 0 ) {
+			if ( arramuse_senja_find_post_by_slug( $slug, 'post' ) > 0 ) {
 				++$summary['posts_skipped'];
 				continue;
 			}
@@ -382,7 +424,7 @@ function senja_companion_import_example_payload( $data, $options = array() ) {
 			}
 			$title = sanitize_text_field( (string) $item['title'] );
 			$slug  = ! empty( $item['slug'] ) ? sanitize_title( (string) $item['slug'] ) : sanitize_title( $title );
-			if ( senja_companion_find_post_by_slug( $slug, 'product' ) > 0 ) {
+			if ( arramuse_senja_find_post_by_slug( $slug, 'product' ) > 0 ) {
 				++$summary['products_skipped'];
 				continue;
 			}
@@ -442,11 +484,11 @@ function senja_companion_import_example_payload( $data, $options = array() ) {
 
 	// Apply whitelisted Customizer & Liquid Glass options.
 	if ( ! empty( $opts['import_customizer'] ) && ! empty( $data['customizer'] ) && is_array( $data['customizer'] ) ) {
-		$summary['customizer_applied'] = senja_companion_import_customizer_settings( $data['customizer'] );
+		$summary['customizer_applied'] = arramuse_arramuse_senja_import_customizer_settings( $data['customizer'] );
 	}
 
-	if ( function_exists( 'senja_companion_flush_llms_cache' ) ) {
-		senja_companion_flush_llms_cache();
+	if ( function_exists( 'arramuse_senja_flush_llms_cache' ) ) {
+		arramuse_senja_flush_llms_cache();
 	}
 
 	return $summary;
@@ -455,26 +497,26 @@ function senja_companion_import_example_payload( $data, $options = array() ) {
 /**
  * Handle downloading the bundled content-example.json template cleanly from WP Admin.
  */
-function senja_companion_handle_download_example() {
+function arramuse_senja_handle_download_example() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to download example content.', 'senja-store-companion' ) );
+		wp_die( esc_html__( 'You do not have permission to download example content.', 'arramuse-companion-for-senja-store' ) );
 	}
-	check_admin_referer( 'senja_companion_download_example' );
+	check_admin_referer( 'arramuse_senja_download_example' );
 
-	$file     = SENJA_COMPANION_DIR . 'assets/demo/content-example.json';
-	$contents = senja_companion_read_local_file( $file );
+	$file     = ARRAMUSE_SENJA_DIR . 'assets/demo/content-example.json';
+	$contents = arramuse_senja_read_local_file( $file );
 	if ( false === $contents ) {
-		wp_die( esc_html__( 'Unable to read example content template file.', 'senja-store-companion' ) );
+		wp_die( esc_html__( 'Unable to read example content template file.', 'arramuse-companion-for-senja-store' ) );
 	}
 
 	$decoded = json_decode( $contents, true );
 	if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $decoded ) ) {
-		wp_die( esc_html__( 'Example content template file is invalid.', 'senja-store-companion' ) );
+		wp_die( esc_html__( 'Example content template file is invalid.', 'arramuse-companion-for-senja-store' ) );
 	}
 
 	$json = wp_json_encode( $decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	if ( false === $json ) {
-		wp_die( esc_html__( 'Unable to encode example content template file.', 'senja-store-companion' ) );
+		wp_die( esc_html__( 'Unable to encode example content template file.', 'arramuse-companion-for-senja-store' ) );
 	}
 
 	nocache_headers();
@@ -484,85 +526,85 @@ function senja_companion_handle_download_example() {
 	echo wp_json_encode( $decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	exit;
 }
-add_action( 'admin_post_senja_companion_download_example', 'senja_companion_handle_download_example' );
+add_action( 'admin_post_arramuse_senja_download_example', 'arramuse_senja_handle_download_example' );
 
 /**
  * Process POST submissions on the Appearance > Senja Store Importer page.
  *
  * @return array|WP_Error|null Result summary, error, or null if not submitted.
  */
-function senja_companion_process_admin_import_request() {
-	if ( ! isset( $_POST['senja_companion_import_nonce'] ) ) {
+function arramuse_senja_process_admin_import_request() {
+	if ( ! isset( $_POST['arramuse_senja_import_nonce'] ) ) {
 		return null;
 	}
 	if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'publish_posts' ) ) {
-		return new WP_Error( 'senja_forbidden', __( 'You do not have permission to import example content.', 'senja-store-companion' ) );
+		return new WP_Error( 'arramuse_senja_forbidden', __( 'You do not have permission to import example content.', 'arramuse-companion-for-senja-store' ) );
 	}
-	check_admin_referer( 'senja_companion_import_example', 'senja_companion_import_nonce' );
+	check_admin_referer( 'arramuse_senja_import_example', 'arramuse_senja_import_nonce' );
 
-	$action  = isset( $_POST['senja_companion_import_action'] ) ? sanitize_key( wp_unslash( $_POST['senja_companion_import_action'] ) ) : '';
+	$action  = isset( $_POST['arramuse_senja_import_action'] ) ? sanitize_key( wp_unslash( $_POST['arramuse_senja_import_action'] ) ) : '';
 	$options = array(
-		'import_pages'      => ! empty( $_POST['senja_import_pages'] ),
-		'import_posts'      => ! empty( $_POST['senja_import_posts'] ),
-		'import_products'   => ! empty( $_POST['senja_import_products'] ),
-		'import_customizer' => ! empty( $_POST['senja_import_customizer'] ),
+		'import_pages'      => ! empty( $_POST['arramuse_senja_import_pages'] ),
+		'import_posts'      => ! empty( $_POST['arramuse_senja_import_posts'] ),
+		'import_products'   => ! empty( $_POST['arramuse_senja_import_products'] ),
+		'import_customizer' => ! empty( $_POST['arramuse_senja_import_customizer'] ),
 	);
 
 	if ( 'builtin' === $action ) {
-		$path = SENJA_COMPANION_DIR . 'assets/demo/content-example.json';
-		$raw  = senja_companion_read_local_file( $path );
+		$path = ARRAMUSE_SENJA_DIR . 'assets/demo/content-example.json';
+		$raw  = arramuse_senja_read_local_file( $path );
 		if ( false === $raw ) {
-			return new WP_Error( 'senja_missing_builtin', __( 'Built-in example content file is missing.', 'senja-store-companion' ) );
+			return new WP_Error( 'arramuse_senja_missing_builtin', __( 'Built-in example content file is missing.', 'arramuse-companion-for-senja-store' ) );
 		}
 	} elseif ( 'upload' === $action ) {
-		if ( empty( $_FILES['senja_example_file'] ) || ! is_array( $_FILES['senja_example_file'] ) ) {
-			return new WP_Error( 'senja_no_file', __( 'Please choose a .json content example file to upload.', 'senja-store-companion' ) );
+		if ( empty( $_FILES['arramuse_senja_example_file'] ) || ! is_array( $_FILES['arramuse_senja_example_file'] ) ) {
+			return new WP_Error( 'arramuse_senja_no_file', __( 'Please choose a .json content example file to upload.', 'arramuse-companion-for-senja-store' ) );
 		}
-		$upload_error = isset( $_FILES['senja_example_file']['error'] ) ? absint( $_FILES['senja_example_file']['error'] ) : UPLOAD_ERR_NO_FILE;
+		$upload_error = isset( $_FILES['arramuse_senja_example_file']['error'] ) ? absint( $_FILES['arramuse_senja_example_file']['error'] ) : UPLOAD_ERR_NO_FILE;
 		if ( UPLOAD_ERR_OK !== $upload_error ) {
-			return new WP_Error( 'senja_upload_error', __( 'File upload failed. Please select a valid .json file and try again.', 'senja-store-companion' ) );
+			return new WP_Error( 'arramuse_senja_upload_error', __( 'File upload failed. Please select a valid .json file and try again.', 'arramuse-companion-for-senja-store' ) );
 		}
 		$max_bytes = defined( 'MB_IN_BYTES' ) ? 2 * MB_IN_BYTES : 2097152;
-		$file_size = isset( $_FILES['senja_example_file']['size'] ) ? absint( $_FILES['senja_example_file']['size'] ) : 0;
+		$file_size = isset( $_FILES['arramuse_senja_example_file']['size'] ) ? absint( $_FILES['arramuse_senja_example_file']['size'] ) : 0;
 		if ( $file_size <= 0 || $file_size > $max_bytes ) {
-			return new WP_Error( 'senja_file_size', __( 'Uploaded file must be between 1 byte and 2 MB.', 'senja-store-companion' ) );
+			return new WP_Error( 'arramuse_senja_file_size', __( 'Uploaded file must be between 1 byte and 2 MB.', 'arramuse-companion-for-senja-store' ) );
 		}
-		$file_name = isset( $_FILES['senja_example_file']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['senja_example_file']['name'] ) ) : '';
+		$file_name = isset( $_FILES['arramuse_senja_example_file']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['arramuse_senja_example_file']['name'] ) ) : '';
 		$ext       = strtolower( (string) pathinfo( $file_name, PATHINFO_EXTENSION ) );
 		if ( 'json' !== $ext ) {
-			return new WP_Error( 'senja_file_type', __( 'Only .json example content files are supported.', 'senja-store-companion' ) );
+			return new WP_Error( 'arramuse_senja_file_type', __( 'Only .json example content files are supported.', 'arramuse-companion-for-senja-store' ) );
 		}
-		$tmp_name = isset( $_FILES['senja_example_file']['tmp_name'] ) ? sanitize_text_field( wp_unslash( $_FILES['senja_example_file']['tmp_name'] ) ) : '';
+		$tmp_name = isset( $_FILES['arramuse_senja_example_file']['tmp_name'] ) ? sanitize_text_field( wp_unslash( $_FILES['arramuse_senja_example_file']['tmp_name'] ) ) : '';
 		if ( '' === $tmp_name || ! is_uploaded_file( $tmp_name ) ) {
-			return new WP_Error( 'senja_invalid_tmp', __( 'Uploaded file could not be verified.', 'senja-store-companion' ) );
+			return new WP_Error( 'arramuse_senja_invalid_tmp', __( 'Uploaded file could not be verified.', 'arramuse-companion-for-senja-store' ) );
 		}
-		$raw = senja_companion_read_local_file( $tmp_name );
+		$raw = arramuse_senja_read_local_file( $tmp_name );
 	} else {
-		return new WP_Error( 'senja_unknown_action', __( 'Unknown import action.', 'senja-store-companion' ) );
+		return new WP_Error( 'arramuse_senja_unknown_action', __( 'Unknown import action.', 'arramuse-companion-for-senja-store' ) );
 	}
 
 	if ( false === $raw || '' === trim( $raw ) ) {
-		return new WP_Error( 'senja_empty_file', __( 'The content example file is empty.', 'senja-store-companion' ) );
+		return new WP_Error( 'arramuse_senja_empty_file', __( 'The content example file is empty.', 'arramuse-companion-for-senja-store' ) );
 	}
 
 	$decoded = json_decode( $raw, true );
 	if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $decoded ) ) {
-		return new WP_Error( 'senja_bad_json', __( 'Invalid JSON format. Please check the file syntax and try again.', 'senja-store-companion' ) );
+		return new WP_Error( 'arramuse_senja_bad_json', __( 'Invalid JSON format. Please check the file syntax and try again.', 'arramuse-companion-for-senja-store' ) );
 	}
 
-	return senja_companion_import_example_payload( $decoded, $options );
+	return arramuse_senja_import_example_payload( $decoded, $options );
 }
 
 /**
  * Render the Appearance > Senja Store Importer dashboard page.
  */
-function senja_companion_render_admin_page() {
+function arramuse_senja_render_admin_page() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
 
-	$result        = senja_companion_process_admin_import_request();
-	$download_url  = wp_nonce_url( admin_url( 'admin-post.php?action=senja_companion_download_example' ), 'senja_companion_download_example' );
+	$result        = arramuse_senja_process_admin_import_request();
+	$download_url  = wp_nonce_url( admin_url( 'admin-post.php?action=arramuse_senja_download_example' ), 'arramuse_senja_download_example' );
 	$customize_url = add_query_arg(
 		array( 'autofocus[section]' => 'senja_colours_section' ),
 		admin_url( 'customize.php' )
@@ -570,8 +612,9 @@ function senja_companion_render_admin_page() {
 	$has_wc        = class_exists( 'WooCommerce' );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Senja Store — Example Content & Liquid Glass Setup', 'senja-store-companion' ); ?></h1>
-		<p><?php esc_html_e( 'Upload a custom JSON content example file or import the bundled starter pages, articles, WooCommerce products, and Liquid Glass presets in one click.', 'senja-store-companion' ); ?></p>
+		<h1><?php esc_html_e( 'Senja Store — Example Content & Liquid Glass Setup', 'arramuse-companion-for-senja-store' ); ?></h1>
+		<?php settings_errors(); ?>
+		<p><?php esc_html_e( 'Upload a custom JSON content example file or import the bundled starter pages, articles, WooCommerce products, and Liquid Glass presets in one click.', 'arramuse-companion-for-senja-store' ); ?></p>
 
 		<?php if ( is_wp_error( $result ) ) : ?>
 			<div class="notice notice-error is-dismissible">
@@ -583,7 +626,7 @@ function senja_companion_render_admin_page() {
 					<?php
 					printf(
 						/* translators: 1: pages created, 2: posts created, 3: products created, 4: customizer options applied. */
-						esc_html__( 'Import completed: %1$d page(s), %2$d post(s), %3$d product(s) created, and %4$d Customizer option(s) applied.', 'senja-store-companion' ),
+						esc_html__( 'Import completed: %1$d page(s), %2$d post(s), %3$d product(s) created, and %4$d Customizer option(s) applied.', 'arramuse-companion-for-senja-store' ),
 						absint( $result['pages_created'] ),
 						absint( $result['posts_created'] ),
 						absint( $result['products_created'] ),
@@ -594,7 +637,7 @@ function senja_companion_render_admin_page() {
 						echo ' ';
 						printf(
 							/* translators: %d: number of skipped duplicate items. */
-							esc_html__( '(%d existing item(s) skipped to avoid duplicates.)', 'senja-store-companion' ),
+							esc_html__( '(%d existing item(s) skipped to avoid duplicates.)', 'arramuse-companion-for-senja-store' ),
 							absint( $total_skipped )
 						);
 					}
@@ -605,53 +648,68 @@ function senja_companion_render_admin_page() {
 
 		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:20px;max-width:1040px;">
 			<div class="card" style="max-width:none;margin:0;padding:20px;">
-				<h2 style="margin-top:0;"><?php esc_html_e( 'Upload Content Example (.json)', 'senja-store-companion' ); ?></h2>
-				<p><?php esc_html_e( 'Upload your own Senja Store content example JSON file to populate pages, posts, WooCommerce products, and Liquid Glass theme options.', 'senja-store-companion' ); ?></p>
+				<h2 style="margin-top:0;"><?php esc_html_e( 'Upload Content Example (.json)', 'arramuse-companion-for-senja-store' ); ?></h2>
+				<p><?php esc_html_e( 'Upload your own Senja Store content example JSON file to populate pages, posts, WooCommerce products, and Liquid Glass theme options.', 'arramuse-companion-for-senja-store' ); ?></p>
 				<form method="post" enctype="multipart/form-data">
-					<?php wp_nonce_field( 'senja_companion_import_example', 'senja_companion_import_nonce' ); ?>
-					<input type="hidden" name="senja_companion_import_action" value="upload">
+					<?php wp_nonce_field( 'arramuse_senja_import_example', 'arramuse_senja_import_nonce' ); ?>
+					<input type="hidden" name="arramuse_senja_import_action" value="upload">
 
 					<p>
-						<label for="senja-example-file"><strong><?php esc_html_e( 'Example Content File (.json)', 'senja-store-companion' ); ?></strong></label><br>
-						<input id="senja-example-file" type="file" name="senja_example_file" accept=".json,application/json" required style="margin-top:6px;">
+						<label for="arramuse-senja-example-file"><strong><?php esc_html_e( 'Example Content File (.json)', 'arramuse-companion-for-senja-store' ); ?></strong></label><br>
+						<input id="arramuse-senja-example-file" type="file" name="arramuse_senja_example_file" accept=".json,application/json" required style="margin-top:6px;">
 					</p>
 
 					<fieldset style="margin:12px 0;">
-						<legend class="screen-reader-text"><?php esc_html_e( 'Content types to import', 'senja-store-companion' ); ?></legend>
-						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="senja_import_pages" value="1" checked> <?php esc_html_e( 'Import Pages', 'senja-store-companion' ); ?></label>
-						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="senja_import_posts" value="1" checked> <?php esc_html_e( 'Import Blog Posts', 'senja-store-companion' ); ?></label>
-						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="senja_import_products" value="1" <?php checked( $has_wc ); ?> <?php disabled( ! $has_wc ); ?>> <?php esc_html_e( 'Import WooCommerce Products', 'senja-store-companion' ); ?><?php if ( ! $has_wc ) : ?> <em>(<?php esc_html_e( 'requires WooCommerce', 'senja-store-companion' ); ?>)</em><?php endif; ?></label>
-						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="senja_import_customizer" value="1" checked> <?php esc_html_e( 'Apply Hero & Liquid Glass Options', 'senja-store-companion' ); ?></label>
+						<legend class="screen-reader-text"><?php esc_html_e( 'Content types to import', 'arramuse-companion-for-senja-store' ); ?></legend>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="arramuse_senja_import_pages" value="1" checked> <?php esc_html_e( 'Import Pages', 'arramuse-companion-for-senja-store' ); ?></label>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="arramuse_senja_import_posts" value="1" checked> <?php esc_html_e( 'Import Blog Posts', 'arramuse-companion-for-senja-store' ); ?></label>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="arramuse_senja_import_products" value="1" <?php checked( $has_wc ); ?> <?php disabled( ! $has_wc ); ?>> <?php esc_html_e( 'Import WooCommerce Products', 'arramuse-companion-for-senja-store' ); ?><?php if ( ! $has_wc ) : ?> <em>(<?php esc_html_e( 'requires WooCommerce', 'arramuse-companion-for-senja-store' ); ?>)</em><?php endif; ?></label>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="arramuse_senja_import_customizer" value="1" checked> <?php esc_html_e( 'Apply Hero & Liquid Glass Options', 'arramuse-companion-for-senja-store' ); ?></label>
 					</fieldset>
 
 					<p style="margin-bottom:0;">
-						<button type="submit" class="button button-primary"><?php esc_html_e( 'Upload & Import Content Example', 'senja-store-companion' ); ?></button>
-						<a href="<?php echo esc_url( $download_url ); ?>" class="button button-secondary" style="margin-left:6px;"><?php esc_html_e( 'Download Template (.json)', 'senja-store-companion' ); ?></a>
+						<button type="submit" class="button button-primary"><?php esc_html_e( 'Upload & Import Content Example', 'arramuse-companion-for-senja-store' ); ?></button>
+						<a href="<?php echo esc_url( $download_url ); ?>" class="button button-secondary" style="margin-left:6px;"><?php esc_html_e( 'Download Template (.json)', 'arramuse-companion-for-senja-store' ); ?></a>
 					</p>
 				</form>
 			</div>
 
 			<div class="card" style="max-width:none;margin:0;padding:20px;">
-				<h2 style="margin-top:0;"><?php esc_html_e( 'Quick Starter Content & Liquid Glass', 'senja-store-companion' ); ?></h2>
-				<p><?php esc_html_e( 'Want to preview the theme right away? Import the built-in Senja Store example content without uploading a file. Existing items with matching slugs are safely skipped.', 'senja-store-companion' ); ?></p>
+				<h2 style="margin-top:0;"><?php esc_html_e( 'Quick Starter Content & Liquid Glass', 'arramuse-companion-for-senja-store' ); ?></h2>
+				<p><?php esc_html_e( 'Want to preview the theme right away? Import the built-in Senja Store example content without uploading a file. Existing items with matching slugs are safely skipped.', 'arramuse-companion-for-senja-store' ); ?></p>
 				<form method="post" style="margin-bottom:18px;">
-					<?php wp_nonce_field( 'senja_companion_import_example', 'senja_companion_import_nonce' ); ?>
-					<input type="hidden" name="senja_companion_import_action" value="builtin">
-					<input type="hidden" name="senja_import_pages" value="1">
-					<input type="hidden" name="senja_import_posts" value="1">
+					<?php wp_nonce_field( 'arramuse_senja_import_example', 'arramuse_senja_import_nonce' ); ?>
+					<input type="hidden" name="arramuse_senja_import_action" value="builtin">
+					<input type="hidden" name="arramuse_senja_import_pages" value="1">
+					<input type="hidden" name="arramuse_senja_import_posts" value="1">
 					<?php if ( $has_wc ) : ?>
-						<input type="hidden" name="senja_import_products" value="1">
+						<input type="hidden" name="arramuse_senja_import_products" value="1">
 					<?php endif; ?>
-					<input type="hidden" name="senja_import_customizer" value="1">
-					<button type="submit" class="button button-primary"><?php esc_html_e( 'Import Built-in Example Content', 'senja-store-companion' ); ?></button>
+					<input type="hidden" name="arramuse_senja_import_customizer" value="1">
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Import Built-in Example Content', 'arramuse-companion-for-senja-store' ); ?></button>
 				</form>
 
 				<hr>
-				<h3><?php esc_html_e( 'Liquid Glass Colour Options', 'senja-store-companion' ); ?></h3>
-				<p><?php esc_html_e( 'Customize the Liquid Glass palette preset, frosted surface tint, ambient glow colours, opacity, and blur directly in the live Customizer.', 'senja-store-companion' ); ?></p>
+				<h3><?php esc_html_e( 'Liquid Glass Colour Options', 'arramuse-companion-for-senja-store' ); ?></h3>
+				<p><?php esc_html_e( 'Customize the Liquid Glass palette preset, frosted surface tint, ambient glow colours, opacity, and blur directly in the live Customizer.', 'arramuse-companion-for-senja-store' ); ?></p>
 				<p style="margin-bottom:0;">
-					<a href="<?php echo esc_url( $customize_url ); ?>" class="button button-secondary"><?php esc_html_e( 'Open Liquid Glass Colours in Customizer', 'senja-store-companion' ); ?></a>
+					<a href="<?php echo esc_url( $customize_url ); ?>" class="button button-secondary"><?php esc_html_e( 'Open Liquid Glass Colours in Customizer', 'arramuse-companion-for-senja-store' ); ?></a>
 				</p>
+			</div>
+
+			<div class="card" style="max-width:none;margin:0;padding:20px;">
+				<h2 style="margin-top:0;"><?php esc_html_e( 'Optional Modules', 'arramuse-companion-for-senja-store' ); ?></h2>
+				<p><?php esc_html_e( 'Turn individual features on or off. Disabled modules are not loaded at all.', 'arramuse-companion-for-senja-store' ); ?></p>
+				<form method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
+					<?php settings_fields( 'arramuse_senja_settings' ); ?>
+					<fieldset>
+						<legend class="screen-reader-text"><?php esc_html_e( 'Optional modules', 'arramuse-companion-for-senja-store' ); ?></legend>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="arramuse_senja_modules[seo]" value="1" <?php checked( arramuse_senja_is_module_enabled( 'seo' ) ); ?>> <?php esc_html_e( 'Technical SEO, Open Graph & Schema.org JSON-LD', 'arramuse-companion-for-senja-store' ); ?></label>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="arramuse_senja_modules[agentic]" value="1" <?php checked( arramuse_senja_is_module_enabled( 'agentic' ) ); ?>> <?php esc_html_e( 'Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP)', 'arramuse-companion-for-senja-store' ); ?></label>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="arramuse_senja_modules[head_cleanup]" value="1" <?php checked( arramuse_senja_is_module_enabled( 'head_cleanup' ) ); ?>> <?php esc_html_e( 'WordPress head & emoji cleanup', 'arramuse-companion-for-senja-store' ); ?></label>
+					</fieldset>
+					<?php submit_button( __( 'Save Modules', 'arramuse-companion-for-senja-store' ), 'secondary', 'submit', false ); ?>
+				</form>
 			</div>
 		</div>
 	</div>

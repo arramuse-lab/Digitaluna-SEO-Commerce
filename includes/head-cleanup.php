@@ -5,7 +5,7 @@
  * Removes legacy head links and core emoji assets to reduce Total Blocking Time
  * and document payload size.
  *
- * @package Senja_Store_Companion
+ * @package Arramuse_Companion_For_Senja_Store
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Remove legacy WordPress head clutter and emoji scripts/styles (including WP 6.4+ hooks).
  */
-function senja_companion_cleanup_wp_head() {
+function arramuse_senja_cleanup_wp_head() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
@@ -30,25 +30,5 @@ function senja_companion_cleanup_wp_head() {
 	remove_action( 'wp_head', 'wp_generator' );
 	remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
 }
-add_action( 'init', 'senja_companion_cleanup_wp_head' );
+add_action( 'init', 'arramuse_senja_cleanup_wp_head' );
 
-/**
- * Remove emoji DNS prefetch entry added by core (handles string and array hint formats).
- *
- * @param array  $urls          URLs to print for resource hints.
- * @param string $relation_type Relation type.
- * @return array
- */
-function senja_companion_disable_emoji_dns_prefetch( $urls, $relation_type ) {
-	if ( 'dns-prefetch' !== $relation_type ) {
-		return $urls;
-	}
-	return array_filter(
-		$urls,
-		function ( $url ) {
-			$href = is_array( $url ) ? ( isset( $url['href'] ) ? (string) $url['href'] : '' ) : (string) $url;
-			return '' === $href || false === strpos( $href, 's.w.org/images/core/emoji' );
-		}
-	);
-}
-add_filter( 'wp_resource_hints', 'senja_companion_disable_emoji_dns_prefetch', 10, 2 );
