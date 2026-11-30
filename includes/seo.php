@@ -572,7 +572,12 @@ function senja_companion_output_json_ld() {
 
 	$json = wp_json_encode( $payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
 	if ( $json ) {
-		echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		wp_print_inline_script_tag(
+			$json,
+			array(
+				'type' => 'application/ld+json',
+			)
+		);
 	}
 }
 add_action( 'wp_head', 'senja_companion_output_json_ld', 6 );

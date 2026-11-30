@@ -123,31 +123,41 @@ function senja_companion_sanitize_glass_blur( $value ) {
 }
 
 /**
+ * Read a local file using the WordPress Filesystem API.
+ *
+ * @param string $path Absolute local file path.
+ * @return string|false File contents or false on failure.
+ */
+function senja_companion_read_local_file( $path ) {
+	if ( ! is_string( $path ) || '' === $path || ! file_exists( $path ) || ! is_readable( $path ) ) {
+		return false;
+	}
+	if ( ! function_exists( 'WP_Filesystem' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+	}
+	global $wp_filesystem;
+	if ( ! $wp_filesystem && function_exists( 'WP_Filesystem' ) ) {
+		WP_Filesystem();
+	}
+	if ( is_object( $wp_filesystem ) && method_exists( $wp_filesystem, 'get_contents' ) ) {
+		return $wp_filesystem->get_contents( $path );
+	}
+	return false;
+}
+
+/**
  * Import or reuse the Senja Store placeholder image in the Media Library.
  *
  * @return int Attachment ID or 0 on failure.
  */
 function senja_companion_get_demo_placeholder_attachment_id() {
-	$existing = get_posts(
-		array(
-			'post_type'      => 'attachment',
-			'post_status'    => 'inherit',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'meta_key'       => '_senja_store_demo_placeholder',
-			'meta_value'     => '1',
-		)
-	);
-	if ( ! empty( $existing ) ) {
-		return (int) $existing[0];
+	$existing_id = absint( get_option( 'senja_companion_placeholder_attachment_id', 0 ) );
+	if ( $existing_id > 0 && function_exists( 'wp_attachment_is_image' ) && wp_attachment_is_image( $existing_id ) ) {
+		return $existing_id;
 	}
 
-	$source = get_template_directory() . '/assets/images/placeholder.jpg';
-	if ( ! file_exists( $source ) || ! is_readable( $source ) ) {
-		return 0;
-	}
-
-	$contents = file_get_contents( $source ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading local bundled theme asset.
+	$source   = get_template_directory() . '/assets/images/placeholder.jpg';
+	$contents = senja_companion_read_local_file( $source );
 	if ( false === $contents ) {
 		return 0;
 	}
@@ -179,7 +189,7 @@ function senja_companion_get_demo_placeholder_attachment_id() {
 	if ( is_array( $metadata ) ) {
 		wp_update_attachment_metadata( $attachment_id, $metadata );
 	}
-	update_post_meta( $attachment_id, '_senja_store_demo_placeholder', '1' );
+	update_option( 'senja_companion_placeholder_attachment_id', (int) $attachment_id, false );
 
 	return (int) $attachment_id;
 }
@@ -451,21 +461,27 @@ function senja_companion_handle_download_example() {
 	}
 	check_admin_referer( 'senja_companion_download_example' );
 
-	$file = SENJA_COMPANION_DIR . 'assets/demo/content-example.json';
-	if ( ! file_exists( $file ) || ! is_readable( $file ) ) {
-		wp_die( esc_html__( 'Example content template file could not be found.', 'senja-store-companion' ) );
-	}
-
-	$contents = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading local bundled plugin asset.
+	$file     = SENJA_COMPANION_DIR . 'assets/demo/content-example.json';
+	$contents = senja_companion_read_local_file( $file );
 	if ( false === $contents ) {
 		wp_die( esc_html__( 'Unable to read example content template file.', 'senja-store-companion' ) );
+	}
+
+	$decoded = json_decode( $contents, true );
+	if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $decoded ) ) {
+		wp_die( esc_html__( 'Example content template file is invalid.', 'senja-store-companion' ) );
+	}
+
+	$json = wp_json_encode( $decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+	if ( false === $json ) {
+		wp_die( esc_html__( 'Unable to encode example content template file.', 'senja-store-companion' ) );
 	}
 
 	nocache_headers();
 	header( 'Content-Type: application/json; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename="senja-store-content-example.json"' );
-	header( 'Content-Length: ' . strlen( $contents ) );
-	echo $contents; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	header( 'Content-Length: ' . strlen( $json ) );
+	echo wp_json_encode( $decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	exit;
 }
 add_action( 'admin_post_senja_companion_download_example', 'senja_companion_handle_download_example' );
@@ -476,7 +492,7 @@ add_action( 'admin_post_senja_companion_download_example', 'senja_companion_hand
  * @return array|WP_Error|null Result summary, error, or null if not submitted.
  */
 function senja_companion_process_admin_import_request() {
-	if ( ! isset( $_POST['senja_companion_import_action'] ) ) {
+	if ( ! isset( $_POST['senja_companion_import_nonce'] ) ) {
 		return null;
 	}
 	if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'publish_posts' ) ) {
@@ -484,7 +500,7 @@ function senja_companion_process_admin_import_request() {
 	}
 	check_admin_referer( 'senja_companion_import_example', 'senja_companion_import_nonce' );
 
-	$action  = sanitize_key( wp_unslash( $_POST['senja_companion_import_action'] ) );
+	$action  = isset( $_POST['senja_companion_import_action'] ) ? sanitize_key( wp_unslash( $_POST['senja_companion_import_action'] ) ) : '';
 	$options = array(
 		'import_pages'      => ! empty( $_POST['senja_import_pages'] ),
 		'import_posts'      => ! empty( $_POST['senja_import_posts'] ),
@@ -494,20 +510,20 @@ function senja_companion_process_admin_import_request() {
 
 	if ( 'builtin' === $action ) {
 		$path = SENJA_COMPANION_DIR . 'assets/demo/content-example.json';
-		if ( ! file_exists( $path ) || ! is_readable( $path ) ) {
+		$raw  = senja_companion_read_local_file( $path );
+		if ( false === $raw ) {
 			return new WP_Error( 'senja_missing_builtin', __( 'Built-in example content file is missing.', 'senja-store-companion' ) );
 		}
-		$raw = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading local bundled plugin asset.
 	} elseif ( 'upload' === $action ) {
 		if ( empty( $_FILES['senja_example_file'] ) || ! is_array( $_FILES['senja_example_file'] ) ) {
 			return new WP_Error( 'senja_no_file', __( 'Please choose a .json content example file to upload.', 'senja-store-companion' ) );
 		}
-		$upload_error = isset( $_FILES['senja_example_file']['error'] ) ? (int) $_FILES['senja_example_file']['error'] : UPLOAD_ERR_NO_FILE;
+		$upload_error = isset( $_FILES['senja_example_file']['error'] ) ? absint( $_FILES['senja_example_file']['error'] ) : UPLOAD_ERR_NO_FILE;
 		if ( UPLOAD_ERR_OK !== $upload_error ) {
 			return new WP_Error( 'senja_upload_error', __( 'File upload failed. Please select a valid .json file and try again.', 'senja-store-companion' ) );
 		}
 		$max_bytes = defined( 'MB_IN_BYTES' ) ? 2 * MB_IN_BYTES : 2097152;
-		$file_size = isset( $_FILES['senja_example_file']['size'] ) ? (int) $_FILES['senja_example_file']['size'] : 0;
+		$file_size = isset( $_FILES['senja_example_file']['size'] ) ? absint( $_FILES['senja_example_file']['size'] ) : 0;
 		if ( $file_size <= 0 || $file_size > $max_bytes ) {
 			return new WP_Error( 'senja_file_size', __( 'Uploaded file must be between 1 byte and 2 MB.', 'senja-store-companion' ) );
 		}
@@ -516,11 +532,11 @@ function senja_companion_process_admin_import_request() {
 		if ( 'json' !== $ext ) {
 			return new WP_Error( 'senja_file_type', __( 'Only .json example content files are supported.', 'senja-store-companion' ) );
 		}
-		$tmp_name = isset( $_FILES['senja_example_file']['tmp_name'] ) ? (string) $_FILES['senja_example_file']['tmp_name'] : '';
+		$tmp_name = isset( $_FILES['senja_example_file']['tmp_name'] ) ? sanitize_text_field( wp_unslash( $_FILES['senja_example_file']['tmp_name'] ) ) : '';
 		if ( '' === $tmp_name || ! is_uploaded_file( $tmp_name ) ) {
 			return new WP_Error( 'senja_invalid_tmp', __( 'Uploaded file could not be verified.', 'senja-store-companion' ) );
 		}
-		$raw = file_get_contents( $tmp_name ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading verified uploaded JSON file.
+		$raw = senja_companion_read_local_file( $tmp_name );
 	} else {
 		return new WP_Error( 'senja_unknown_action', __( 'Unknown import action.', 'senja-store-companion' ) );
 	}

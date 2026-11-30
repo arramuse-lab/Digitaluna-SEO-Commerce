@@ -38,6 +38,14 @@ function senja_companion_enqueue_webmcp_script() {
 			'strategy'  => 'defer',
 		)
 	);
+	$config = array(
+		'commentDescription' => __( 'Submit a reader comment on the current article (requires user confirmation)', 'senja-store-companion' ),
+	);
+	wp_add_inline_script(
+		'senja-companion-webmcp',
+		'window.senjaCompanionWebMCP = ' . wp_json_encode( $config ) . ';',
+		'before'
+	);
 }
 add_action( 'wp_enqueue_scripts', 'senja_companion_enqueue_webmcp_script' );
 
@@ -207,7 +215,7 @@ function senja_companion_output_llms_txt() {
 	header( 'Content-Type: text/markdown; charset=utf-8' );
 	header( 'Cache-Control: public, max-age=3600' );
 	header( 'X-Robots-Tag: noindex' );
-	echo $cached; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $cached; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text Markdown response with Content-Type: text/markdown.
 }
 
 /**
@@ -216,7 +224,7 @@ function senja_companion_output_llms_txt() {
 function senja_companion_output_ard_json() {
 	$host = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
 	if ( '' === $host || false === strpos( $host, '.' ) ) {
-		$host = 'localhost.localdomain';
+		$host = 'example.invalid';
 	}
 
 	$site_name = senja_companion_clean_plain_text( get_bloginfo( 'name' ) );
@@ -248,11 +256,9 @@ function senja_companion_output_ard_json() {
 		),
 	);
 
-	status_header( 200 );
-	header( 'Content-Type: application/json; charset=utf-8' );
 	header( 'Cache-Control: public, max-age=3600' );
 	header( 'Access-Control-Allow-Origin: *' );
-	echo wp_json_encode( $manifest, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	wp_send_json( $manifest, 200, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT );
 }
 
 /**
@@ -366,60 +372,3 @@ function senja_companion_webmcp_comment_form_defaults( $defaults ) {
 	return $defaults;
 }
 add_filter( 'comment_form_defaults', 'senja_companion_webmcp_comment_form_defaults' );
-
-/**
- * Track whether the plugin started an output buffer for the comment form.
- *
- * @param bool|null $state Optional new state.
- * @return bool
- */
-function senja_companion_comment_form_buffer_state( $state = null ) {
-	static $buffering = false;
-	if ( null !== $state ) {
-		$buffering = (bool) $state;
-	}
-	return $buffering;
-}
-
-/**
- * Annotate the WordPress comment <form> with Declarative WebMCP attributes
- * without toolautosubmit so a human always confirms before posting.
- */
-function senja_companion_comment_form_webmcp_start() {
-	if ( ob_start() ) {
-		senja_companion_comment_form_buffer_state( true );
-	}
-}
-
-/**
- * Inject toolname and tooldescription on the buffered comment form and flush it.
- */
-function senja_companion_comment_form_webmcp_end() {
-	if ( ! senja_companion_comment_form_buffer_state() ) {
-		return;
-	}
-	senja_companion_comment_form_buffer_state( false );
-
-	$html = ob_get_clean();
-	if ( false === $html ) {
-		return;
-	}
-	$attrs    = sprintf(
-		' toolname="submit_comment" tooldescription="%s"',
-		esc_attr__( 'Submit a reader comment on the current article (requires user confirmation)', 'senja-store-companion' )
-	);
-	$replaced = preg_replace_callback(
-		'/(<form\b[^>]*id="commentform"[^>]*)(>)/i',
-		function ( $matches ) use ( $attrs ) {
-			return $matches[1] . $attrs . $matches[2];
-		},
-		$html,
-		1
-	);
-	if ( is_string( $replaced ) ) {
-		$html = $replaced;
-	}
-	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-}
-add_action( 'comment_form_before', 'senja_companion_comment_form_webmcp_start', 1 );
-add_action( 'comment_form_after', 'senja_companion_comment_form_webmcp_end', 99 );

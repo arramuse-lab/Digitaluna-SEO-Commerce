@@ -1,6 +1,16 @@
 (function () {
 	'use strict';
 
+	// Annotate the WordPress comment form with Declarative WebMCP attributes
+	// (no toolautosubmit so a human always confirms before posting).
+	var commentForm = document.getElementById('commentform');
+	if (commentForm && !commentForm.hasAttribute('toolname')) {
+		var cfg = window.senjaCompanionWebMCP || {};
+		var desc = cfg.commentDescription || 'Submit a reader comment on the current article (requires user confirmation)';
+		commentForm.setAttribute('toolname', 'submit_comment');
+		commentForm.setAttribute('tooldescription', desc);
+	}
+
 	// Progressive-enhancement Imperative WebMCP tool (zero cost if unsupported).
 	if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
 		try {
