@@ -1,0 +1,96 @@
+{
+  "name": "Senja Store Example Content",
+  "version": "1.2.0",
+  "customizer": {
+    "senja_announcement_text": "Free shipping on orders over $50 — New Golden Hour collection out now",
+    "senja_hero_title": "Everyday essentials, beautifully made",
+    "senja_hero_subtitle": "Curated homeware, natural candles, and tactile daily goods crafted by independent makers — with fast delivery and easy 30-day returns.",
+    "senja_hero_button_text": "Shop Collection",
+    "senja_primary_color": "#0F766E",
+    "senja_glass_preset": "senja",
+    "senja_glass_tint_color": "#FFFFFF",
+    "senja_glass_glow_primary": "#0F766E",
+    "senja_glass_glow_secondary": "#F59E0B",
+    "senja_glass_opacity": 74,
+    "senja_glass_blur": 14
+  },
+  "pages": [
+    {
+      "title": "About Senja Store",
+      "slug": "about-senja-store",
+      "excerpt": "Our story, craft philosophy, and commitment to warm, lasting everyday goods.",
+      "content": "<!-- wp:paragraph --><p>Senja Store was founded around a simple idea: the objects you reach for every morning and evening should feel calm, durable, and thoughtfully made.</p><!-- /wp:paragraph --><!-- wp:heading --><h2>Honest Materials &amp; Small-Batch Craft</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Every candle, ceramic vessel, and woven piece in our catalog is sourced from independent studios using renewable materials and low-waste packaging.</p><!-- /wp:paragraph -->"
+    },
+    {
+      "title": "Contact",
+      "slug": "contact-senja-store",
+      "excerpt": "Questions about sizing, shipping, or wholesale orders? Reach our team any day of the week.",
+      "content": "<!-- wp:paragraph --><p>We are happy to help with product recommendations, order tracking, or returns within 30 days.</p><!-- /wp:paragraph --><!-- wp:list --><ul><li><strong>Email:</strong> hello@example.com</li><li><strong>Support Hours:</strong> Monday – Saturday, 09:00 – 18:00</li><li><strong>Returns:</strong> 30-day hassle-free mail returns</li></ul><!-- /wp:list -->"
+    }
+  ],
+  "posts": [
+    {
+      "title": "How to Layer Warm Lighting for Golden Hour Evenings",
+      "slug": "layer-warm-lighting-golden-hour",
+      "categories": ["Home & Living", "Interior Guides"],
+      "excerpt": "Pair woven rattan lamps with amber soy candles to transform living rooms into calm evening sanctuaries.",
+      "content": "<!-- wp:paragraph --><p>Harsh overhead bulbs flatten the texture of a room. By combining low-glare woven shades with soft candlelight, you create gentle pools of warmth that echo late-afternoon sunlight.</p><!-- /wp:paragraph --><!-- wp:heading --><h2>Three Lighting Zones That Work</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Start with an ambient corner lamp, add a task lamp near your reading chair, and finish with a single scented soy candle on the coffee table.</p><!-- /wp:paragraph -->"
+    },
+    {
+      "title": "Caring for Handmade Stoneware & Matte Ceramics",
+      "slug": "caring-for-handmade-stoneware",
+      "categories": ["Craftsmanship", "Kitchen"],
+      "excerpt": "Simple washing, drying, and stacking habits that keep matte glazes looking fresh for years.",
+      "content": "<!-- wp:paragraph --><p>Stoneware pieces gain character over time, especially when washed gently with warm water and mild soap right after meals.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>Place thin linen separators between stacked plates to prevent glaze marks and let pieces air-dry completely before storing.</p><!-- /wp:paragraph -->"
+    },
+    {
+      "title": "Building a Calm, Clutter-Free Desk Setup",
+      "slug": "calm-clutter-free-desk-setup",
+      "categories": ["Workspace", "Home & Living"],
+      "excerpt": "Five tactile essentials that bring warmth and focus to your daily work routine.",
+      "content": "<!-- wp:paragraph --><p>A thoughtful workspace balances clear surface area with natural textures like ceramic trays, full-grain leather totes, and warm ambient light.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>Keep only the three items you use every hour within arm's reach, and store cables out of sight.</p><!-- /wp:paragraph -->"
+    }
+  ],
+  "products": [
+    {
+      "title": "Amber Cedarwood Soy Candle",
+      "slug": "amber-cedarwood-soy-candle",
+      "regular_price": "28.00",
+      "sale_price": "24.00",
+      "featured": true,
+      "categories": ["Home & Living", "Decor"],
+      "short_description": "Hand-poured natural soy wax candle with warm cedarwood, bergamot, and amber notes (45-hour burn).",
+      "description": "Crafted in small batches using 100% plant-based soy wax and braided cotton wicks in a reusable amber glass vessel."
+    },
+    {
+      "title": "Woven Rattan Sunset Table Lamp",
+      "slug": "woven-rattan-sunset-table-lamp",
+      "regular_price": "68.00",
+      "sale_price": "",
+      "featured": true,
+      "categories": ["Home & Living", "Decor"],
+      "short_description": "Handwoven rattan table lamp casting a soft golden-hour glow across bedrooms and reading corners.",
+      "description": "Lightweight sustainably harvested rattan shade paired with a warm 2700K LED-compatible socket and braided textile cord."
+    },
+    {
+      "title": "Matte Sand Ceramic Vase",
+      "slug": "matte-sand-ceramic-vase",
+      "regular_price": "42.00",
+      "sale_price": "36.00",
+      "featured": true,
+      "categories": ["Decor", "Home & Living"],
+      "short_description": "Wheel-thrown stoneware vase in a soft matte sand glaze, ideal for dried pampas or fresh stems.",
+      "description": "Watertight glazed interior with a tactile unglazed foot ring, shaped and fired by independent ceramicists."
+    },
+    {
+      "title": "Organic Linen Market Tote",
+      "slug": "organic-linen-market-tote",
+      "regular_price": "38.00",
+      "sale_price": "",
+      "featured": true,
+      "categories": ["Fashion"],
+      "short_description": "Heavyweight stonewashed linen tote with reinforced wide shoulder straps and interior pocket.",
+      "description": "Designed for daily errands, farmers markets, and weekend trips—softens naturally with every wash."
+    }
+  ]
+}
