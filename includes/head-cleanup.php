@@ -5,7 +5,7 @@
  * Removes legacy head links and core emoji assets to reduce Total Blocking Time
  * and document payload size.
  *
- * @package Arramuse_Companion_For_Senja_Store
+ * @package Companion_For_Senja_Store
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Remove legacy WordPress head clutter and emoji scripts/styles (including WP 6.4+ hooks).
  */
-function arramuse_senja_cleanup_wp_head() {
+function companion_senja_cleanup_wp_head() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
@@ -30,5 +30,5 @@ function arramuse_senja_cleanup_wp_head() {
 	remove_action( 'wp_head', 'wp_generator' );
 	remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
 }
-add_action( 'init', 'arramuse_senja_cleanup_wp_head' );
+add_action( 'init', 'companion_senja_cleanup_wp_head' );
 

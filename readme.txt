@@ -1,4 +1,4 @@
-=== Arramuse Companion for Senja Store ===
+=== Companion for Senja Store ===
 Contributors: komara
 Tags: woocommerce, starter content, schema, llms.txt, webmcp
 Requires at least: 6.4
@@ -12,7 +12,7 @@ Companion for the Senja Store theme: JSON example content import, Schema.org JSO
 
 == Description ==
 
-**Arramuse Companion for Senja Store** provides optional site functionality designed to pair with the [Senja Store](https://github.com/arramuse-lab/SenjaStore-WordPressTheme) WordPress theme by Arramuse Lab, keeping site features out of the theme so the theme stays presentation-only.
+**Companion for Senja Store** provides optional site functionality designed to pair with the [Senja Store](https://github.com/arramuse-lab/SenjaStore-WordPressTheme) WordPress theme by Arramuse Lab, keeping site features out of the theme so the theme stays presentation-only.
 
 The importer is most useful with Senja Store active. The SEO, Agentic Browsing, and head cleanup modules work with any theme, and every module can be switched off individually.
 
@@ -22,7 +22,7 @@ The importer is most useful with Senja Store active. The SEO, Agentic Browsing, 
 * **Technical SEO & Schema.org JSON-LD** — Outputs clean meta descriptions, non-singular canonical URLs, `noindex, follow` on search and 404 views via `wp_robots`, Open Graph & Twitter Card tags, structured Schema.org JSON-LD `@graph` (`Organization`/`OnlineStore`, `WebSite`, `BreadcrumbList`, `BlogPosting`, `WebPage`, `CollectionPage`), and WooCommerce `MerchantReturnPolicy` enrichment. Automatically yields if Yoast SEO, Rank Math, AIOSEO, SEOPress, or The SEO Framework is active.
 * **Agentic Browsing & WebMCP** — Serves dynamic `/llms.txt` and `/.well-known/ard.json` manifests, outputs `<link rel="ard">`, adds Declarative WebMCP attributes to the primary search form and comment form, and registers the progressive-enhancement Imperative WebMCP `get_page_summary` tool.
 * **Optional WordPress Head & Emoji Cleanup** — Removes legacy WordPress head links (`rsd_link`, `wlwmanifest_link`, `wp_generator`, `wp_shortlink_wp_head`) and core emoji scripts/styles (including WordPress 6.4+ `wp_enqueue_emoji_styles`) to lower page payload size.
-* **Module switches** — Enable or disable SEO, Agentic Browsing, and head cleanup from `Appearance → Senja Store Importer`, or with the `arramuse_senja_module_enabled` filter.
+* **Module switches** — Enable or disable SEO, Agentic Browsing, and head cleanup from `Appearance → Senja Store Importer`, or with the `companion_senja_module_enabled` filter.
 
 = Privacy =
 
@@ -30,7 +30,7 @@ This plugin does not contact any external service, does not track users, and doe
 
 == Installation ==
 
-1. Upload `arramuse-companion-for-senja-store.zip` via **Plugins → Add New Plugin → Upload Plugin**, or extract the `arramuse-companion-for-senja-store` directory into `/wp-content/plugins/`.
+1. Upload `companion-for-senja-store.zip` via **Plugins → Add New Plugin → Upload Plugin**, or extract the `companion-for-senja-store` directory into `/wp-content/plugins/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
 3. Visit **Appearance → Senja Store Importer** to upload or import example content, switch modules on or off, and open the Customizer options.
 
@@ -55,8 +55,8 @@ Plugin settings and cached data are removed. Content you imported (pages, posts,
 == Changelog ==
 
 = 1.1.0 =
-* Renamed to Arramuse Companion for Senja Store (new slug and text domain: arramuse-companion-for-senja-store).
-* Added per-module on/off switches for SEO, Agentic Browsing, and head cleanup (Appearance > Senja Store Importer) plus the `arramuse_senja_module_enabled` filter.
+* Renamed to Companion for Senja Store (new slug and text domain: companion-for-senja-store).
+* Added per-module on/off switches for SEO, Agentic Browsing, and head cleanup (Appearance > Senja Store Importer) plus the `companion_senja_module_enabled` filter.
 * Added uninstall routine that removes plugin settings and cached data.
 * Fixed: /llms.txt now uses a plain-text ellipsis instead of an HTML entity.
 * Fixed: Open Graph placeholder image fallback is only used when the Senja Store theme is active.

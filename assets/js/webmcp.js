@@ -5,7 +5,7 @@
 	// (no toolautosubmit so a human always confirms before posting).
 	var commentForm = document.getElementById('commentform');
 	if (commentForm && !commentForm.hasAttribute('toolname')) {
-		var cfg = window.arramuseSenjaWebMCP || {};
+		var cfg = window.companionSenjaWebMCP || {};
 		var desc = cfg.commentDescription || 'Submit a reader comment on the current article (requires user confirmation)';
 		commentForm.setAttribute('toolname', 'submit_comment');
 		commentForm.setAttribute('tooldescription', desc);
