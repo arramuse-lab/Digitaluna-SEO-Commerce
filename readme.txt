@@ -4,7 +4,7 @@ Tags: woocommerce, starter content, schema, llms.txt, webmcp
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,10 +54,22 @@ Plugin settings and cached data are removed. Content you imported (pages, posts,
 
 == Changelog ==
 
+= 1.1.0 =
+* Renamed to Arramuse Companion for Senja Store (new slug and text domain: arramuse-companion-for-senja-store).
+* Added per-module on/off switches for SEO, Agentic Browsing, and head cleanup (Appearance > Senja Store Importer) plus the `arramuse_senja_module_enabled` filter.
+* Added uninstall routine that removes plugin settings and cached data.
+* Fixed: /llms.txt now uses a plain-text ellipsis instead of an HTML entity.
+* Fixed: Open Graph placeholder image fallback is only used when the Senja Store theme is active.
+* Removed obsolete emoji DNS prefetch filter (no longer added by WordPress core).
+
 = 1.0.0 =
 * Initial release extracted from Senja Store for clean separation between theme presentation and plugin functionality.
 * Added Appearance > Senja Store Importer (.json upload, template download, one-click built-in import).
 * Added Technical SEO, Open Graph/Twitter Cards, and Schema.org JSON-LD graph with WooCommerce MerchantReturnPolicy enrichment.
 * Added Agentic Browsing (/llms.txt, /.well-known/ard.json, Declarative & Imperative WebMCP).
 * Added WordPress 6.4+ aware head and emoji cleanup.
-* Added per-module on/off switches and a clean uninstall routine.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+Adds module on/off switches and an uninstall routine. All modules stay enabled by default.
