@@ -6,7 +6,7 @@
  * - Upload Content Example (.json) importer (sanitized & idempotent)
  * - One-click built-in example content import
  * - Downloadable JSON example template
- * - Quick link to Liquid Glass & Colour Customizer options
+ * - Quick link to Liquid Glass & Color Customizer options
  *
  * @package Arramuse_Companion_For_Senja_Store
  */
@@ -23,7 +23,7 @@ function arramuse_senja_add_admin_menu() {
 		esc_html__( 'Senja Store Importer', 'arramuse-companion-for-senja-store' ),
 		esc_html__( 'Senja Store Importer', 'arramuse-companion-for-senja-store' ),
 		'edit_theme_options',
-		'arramuse-senja-importer',
+		'arramuse-companion-for-senja-store',
 		'arramuse_senja_render_admin_page'
 	);
 }
@@ -82,9 +82,9 @@ function arramuse_senja_sanitize_checkbox( $checked ) {
 }
 
 /**
- * Sanitize a primary hex colour (defaults to #0F766E).
+ * Sanitize a primary hex color (defaults to #0F766E).
  *
- * @param mixed $color Input colour.
+ * @param mixed $color Input color.
  * @return string
  */
 function arramuse_senja_sanitize_hex_color( $color ) {
@@ -96,9 +96,9 @@ function arramuse_senja_sanitize_hex_color( $color ) {
 }
 
 /**
- * Sanitize the Liquid Glass surface tint colour (defaults to #FFFFFF).
+ * Sanitize the Liquid Glass surface tint color (defaults to #FFFFFF).
  *
- * @param mixed $color Input colour.
+ * @param mixed $color Input color.
  * @return string
  */
 function arramuse_senja_sanitize_glass_color( $color ) {
@@ -110,9 +110,9 @@ function arramuse_senja_sanitize_glass_color( $color ) {
 }
 
 /**
- * Sanitize the Liquid Glass secondary ambient glow colour (defaults to #F59E0B).
+ * Sanitize the Liquid Glass secondary ambient glow color (defaults to #F59E0B).
  *
- * @param mixed $color Input colour.
+ * @param mixed $color Input color.
  * @return string
  */
 function arramuse_senja_sanitize_glass_secondary_color( $color ) {
@@ -690,10 +690,10 @@ function arramuse_senja_render_admin_page() {
 				</form>
 
 				<hr>
-				<h3><?php esc_html_e( 'Liquid Glass Colour Options', 'arramuse-companion-for-senja-store' ); ?></h3>
-				<p><?php esc_html_e( 'Customize the Liquid Glass palette preset, frosted surface tint, ambient glow colours, opacity, and blur directly in the live Customizer.', 'arramuse-companion-for-senja-store' ); ?></p>
+				<h3><?php esc_html_e( 'Liquid Glass Color Options', 'arramuse-companion-for-senja-store' ); ?></h3>
+				<p><?php esc_html_e( 'Customize the Liquid Glass palette preset, frosted surface tint, ambient glow colors, opacity, and blur directly in the live Customizer.', 'arramuse-companion-for-senja-store' ); ?></p>
 				<p style="margin-bottom:0;">
-					<a href="<?php echo esc_url( $customize_url ); ?>" class="button button-secondary"><?php esc_html_e( 'Open Liquid Glass Colours in Customizer', 'arramuse-companion-for-senja-store' ); ?></a>
+					<a href="<?php echo esc_url( $customize_url ); ?>" class="button button-secondary"><?php esc_html_e( 'Open Liquid Glass Colors in Customizer', 'arramuse-companion-for-senja-store' ); ?></a>
 				</p>
 			</div>
 

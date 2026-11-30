@@ -515,9 +515,9 @@ function arramuse_senja_output_json_ld() {
 		if ( $post instanceof WP_Post ) {
 			$slug      = $post->post_name;
 			$page_type = 'WebPage';
-			if ( false !== stripos( $slug, 'about' ) || false !== stripos( $slug, 'tentang' ) ) {
+			if ( false !== stripos( $slug, 'about' ) ) {
 				$page_type = 'AboutPage';
-			} elseif ( false !== stripos( $slug, 'contact' ) || false !== stripos( $slug, 'kontak' ) ) {
+			} elseif ( false !== stripos( $slug, 'contact' ) ) {
 				$page_type = 'ContactPage';
 			}
 			$page_url    = (string) get_permalink( $post );
