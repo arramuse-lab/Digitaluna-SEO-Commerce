@@ -1,6 +1,6 @@
 <?php
 /**
- * Senja Store Companion: Dashboard Upload & Import Example Content.
+ * Companion for Senja Store: Dashboard Upload & Import Example Content.
  *
  * Registers Appearance > Senja Store Importer with:
  * - Upload Content Example (.json) importer (sanitized & idempotent)

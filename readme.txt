@@ -1,5 +1,5 @@
 === Companion for Senja Store ===
-Contributors: komara
+Contributors: arramuse
 Tags: woocommerce, starter content, schema, llms.txt, webmcp
 Requires at least: 6.4
 Tested up to: 7.1

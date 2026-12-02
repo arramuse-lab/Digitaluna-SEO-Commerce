@@ -1,6 +1,6 @@
 <?php
 /**
- * Senja Store Companion: Chrome Lighthouse Agentic Browsing & WebMCP.
+ * Companion for Senja Store: Agentic Browsing & WebMCP.
  *
  * Implements:
  * - Dynamic /llms.txt Markdown site summary (llmstxt.org v2 specification)
@@ -117,7 +117,7 @@ function companion_senja_output_llms_txt() {
 		$site_name = companion_senja_clean_plain_text( get_bloginfo( 'name' ) );
 		$site_desc = companion_senja_clean_plain_text( get_bloginfo( 'description', 'display' ) );
 		if ( '' === $site_desc ) {
-			$site_desc = __( 'Clean WooCommerce storefront and editorial site powered by Senja Store.', 'companion-for-senja-store' );
+			$site_desc = __( 'Online storefront and editorial site.', 'companion-for-senja-store' );
 		}
 
 		$lines   = array();
@@ -230,7 +230,7 @@ function companion_senja_output_ard_json() {
 	$site_name = companion_senja_clean_plain_text( get_bloginfo( 'name' ) );
 	$site_desc = companion_senja_clean_plain_text( get_bloginfo( 'description', 'display' ) );
 	if ( '' === $site_desc ) {
-		$site_desc = __( 'Online storefront and editorial site built with Senja Store.', 'companion-for-senja-store' );
+		$site_desc = __( 'Online storefront and editorial site.', 'companion-for-senja-store' );
 	}
 
 	$manifest = array(
