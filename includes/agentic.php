@@ -97,6 +97,9 @@ function companion_senja_serve_agentic_endpoints() {
 	}
 
 	if ( '/llms.txt' === $rel_path ) {
+		if ( file_exists( ABSPATH . 'llms.txt' ) ) {
+			return;
+		}
 		companion_senja_output_llms_txt();
 		exit;
 	}
@@ -174,6 +177,30 @@ function companion_senja_output_llms_txt() {
 						$cat_name = companion_senja_clean_plain_text( $cat->name );
 						$lines[]  = '- [Category: ' . companion_senja_escape_md_label( $cat_name ) . '](' . $link . '): Products in the ' . $cat_name . ' category.';
 					}
+				}
+			}
+			if ( function_exists( 'wc_get_products' ) ) {
+				$wc_products = wc_get_products(
+					array(
+						'status' => 'publish',
+						'limit'  => 8,
+					)
+				);
+				foreach ( $wc_products as $wc_prod ) {
+					if ( ! is_object( $wc_prod ) || ! method_exists( $wc_prod, 'get_name' ) ) {
+						continue;
+					}
+					$p_sku   = trim( (string) $wc_prod->get_sku() );
+					$p_price = method_exists( $wc_prod, 'get_price_html' ) ? companion_senja_clean_plain_text( $wc_prod->get_price_html() ) : '';
+					$meta    = array();
+					if ( '' !== $p_sku ) {
+						$meta[] = 'SKU ' . $p_sku;
+					}
+					if ( '' !== $p_price ) {
+						$meta[] = $p_price;
+					}
+					$suffix  = ! empty( $meta ) ? ': ' . implode( ' — ', $meta ) : '';
+					$lines[] = '- [' . companion_senja_escape_md_label( $wc_prod->get_name() ) . '](' . get_permalink( $wc_prod->get_id() ) . ')' . $suffix;
 				}
 			}
 		}

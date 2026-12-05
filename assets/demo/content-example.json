@@ -1,6 +1,6 @@
 {
   "name": "Senja Store Example Content",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "customizer": {
     "senja_announcement_text": "Free shipping on orders over $50 — New Golden Hour collection out now",
     "senja_hero_title": "Everyday essentials, beautifully made",
@@ -12,7 +12,8 @@
     "senja_glass_glow_primary": "#0F766E",
     "senja_glass_glow_secondary": "#F59E0B",
     "senja_glass_opacity": 74,
-    "senja_glass_blur": 14
+    "senja_glass_blur": 14,
+    "senja_show_product_sku": true
   },
   "pages": [
     {
@@ -55,6 +56,7 @@
     {
       "title": "Amber Cedarwood Soy Candle",
       "slug": "amber-cedarwood-soy-candle",
+      "sku": "SNJ-CND-200",
       "regular_price": "28.00",
       "sale_price": "24.00",
       "featured": true,
@@ -65,6 +67,7 @@
     {
       "title": "Woven Rattan Sunset Table Lamp",
       "slug": "woven-rattan-sunset-table-lamp",
+      "sku": "SNJ-LMP-NAT",
       "regular_price": "68.00",
       "sale_price": "",
       "featured": true,
@@ -75,6 +78,7 @@
     {
       "title": "Matte Sand Ceramic Vase",
       "slug": "matte-sand-ceramic-vase",
+      "sku": "SNJ-VSE-SND",
       "regular_price": "42.00",
       "sale_price": "36.00",
       "featured": true,
@@ -85,6 +89,7 @@
     {
       "title": "Organic Linen Market Tote",
       "slug": "organic-linen-market-tote",
+      "sku": "SNJ-TOT-OAT",
       "regular_price": "38.00",
       "sale_price": "",
       "featured": true,

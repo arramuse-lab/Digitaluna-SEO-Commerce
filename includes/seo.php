@@ -20,11 +20,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return bool
  */
 function companion_senja_has_seo_plugin() {
-	return defined( 'WPSEO_VERSION' )
-		|| defined( 'RANK_MATH_VERSION' )
-		|| defined( 'AIOSEO_VERSION' )
-		|| defined( 'SEOPRESS_VERSION' )
-		|| defined( 'THE_SEO_FRAMEWORK_VERSION' );
+	$detected = (
+		defined( 'WPSEO_VERSION' ) || class_exists( 'WPSEO_Frontend', false )
+		|| defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath', false )
+		|| defined( 'AIOSEO_VERSION' ) || function_exists( 'aioseo' )
+		|| defined( 'SEOPRESS_VERSION' ) || function_exists( 'seopress_init' )
+		|| defined( 'THE_SEO_FRAMEWORK_VERSION' ) || function_exists( 'the_seo_framework' )
+	);
+	return (bool) apply_filters( 'companion_senja_has_seo_plugin', $detected );
 }
 
 /**

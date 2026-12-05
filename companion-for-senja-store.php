@@ -3,7 +3,7 @@
  * Plugin Name: Companion for Senja Store
  * Plugin URI:  https://github.com/arramuse-lab/SenjaStore-WordPressTheme
  * Description: Companion plugin for the Senja Store WordPress theme by Arramuse Lab. Adds JSON example content upload/import, Technical SEO & Schema.org JSON-LD, Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP), and optional WordPress head cleanup.
- * Version:     1.1.0
+ * Version:     1.2.0
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author:      Komara
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COMPANION_SENJA_VERSION', '1.1.0' );
+define( 'COMPANION_SENJA_VERSION', '1.2.0' );
 define( 'COMPANION_SENJA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COMPANION_SENJA_URL', plugin_dir_url( __FILE__ ) );
 
@@ -60,6 +60,7 @@ function companion_senja_clean_plain_text( $text ) {
 function companion_senja_module_defaults() {
 	return array(
 		'seo'          => true,
+		'sku_search'   => true,
 		'agentic'      => true,
 		'head_cleanup' => true,
 	);
@@ -71,7 +72,7 @@ function companion_senja_module_defaults() {
  * Modules can be toggled from Appearance > Senja Store Importer, or forced with the
  * `companion_senja_module_enabled` filter.
  *
- * @param string $module Module key: seo, agentic, or head_cleanup.
+ * @param string $module Module key: seo, sku_search, agentic, or head_cleanup.
  * @return bool
  */
 function companion_senja_is_module_enabled( $module ) {
@@ -97,6 +98,9 @@ require_once COMPANION_SENJA_DIR . 'includes/importer.php';
 function companion_senja_load_modules() {
 	if ( companion_senja_is_module_enabled( 'seo' ) ) {
 		require_once COMPANION_SENJA_DIR . 'includes/seo.php';
+	}
+	if ( companion_senja_is_module_enabled( 'sku_search' ) ) {
+		require_once COMPANION_SENJA_DIR . 'includes/sku-search.php';
 	}
 	if ( companion_senja_is_module_enabled( 'agentic' ) ) {
 		require_once COMPANION_SENJA_DIR . 'includes/agentic.php';

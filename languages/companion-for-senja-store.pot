@@ -1,0 +1,252 @@
+# Copyright (C) 2026 Komara
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Companion for Senja Store 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/arramuse-lab/SenjaStore-WordPressTheme/issues\n"
+"POT-Creation-Date: 2026-12-05 16:06+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: companion-for-senja-store\n"
+
+#: includes/agentic.php:42
+msgid "Submit a reader comment on the current article (requires user confirmation)"
+msgstr ""
+
+#: includes/agentic.php:123 includes/agentic.php:260
+msgid "Online storefront and editorial site."
+msgstr ""
+
+#: includes/agentic.php:332
+msgid "Search products and articles across the store by keyword"
+msgstr ""
+
+#: includes/agentic.php:348
+msgid "Keyword or product name to search for"
+msgstr ""
+
+#: includes/agentic.php:379
+msgid "The text of your comment on this post"
+msgstr ""
+
+#: includes/agentic.php:387
+msgid "Your display name for the comment"
+msgstr ""
+
+#: includes/agentic.php:394
+msgid "Your email address (not published)"
+msgstr ""
+
+#: includes/importer.php:23 includes/importer.php:24
+msgid "Senja Store Importer"
+msgstr ""
+
+#: includes/importer.php:216
+msgid "Senja Store Example Image"
+msgstr ""
+
+#: includes/importer.php:316
+msgid "The example content file must contain a valid JSON object."
+msgstr ""
+
+#: includes/importer.php:510
+msgid "You do not have permission to download example content."
+msgstr ""
+
+#: includes/importer.php:517
+msgid "Unable to read example content template file."
+msgstr ""
+
+#: includes/importer.php:522
+msgid "Example content template file is invalid."
+msgstr ""
+
+#: includes/importer.php:527
+msgid "Unable to encode example content template file."
+msgstr ""
+
+#: includes/importer.php:549
+msgid "You do not have permission to import example content."
+msgstr ""
+
+#: includes/importer.php:565
+msgid "Built-in example content file is missing."
+msgstr ""
+
+#: includes/importer.php:569
+msgid "Please choose a .json content example file to upload."
+msgstr ""
+
+#: includes/importer.php:573
+msgid "File upload failed. Please select a valid .json file and try again."
+msgstr ""
+
+#: includes/importer.php:578
+msgid "Uploaded file must be between 1 byte and 2 MB."
+msgstr ""
+
+#: includes/importer.php:583
+msgid "Only .json example content files are supported."
+msgstr ""
+
+#: includes/importer.php:587
+msgid "Uploaded file could not be verified."
+msgstr ""
+
+#: includes/importer.php:591
+msgid "Unknown import action."
+msgstr ""
+
+#: includes/importer.php:595
+msgid "The content example file is empty."
+msgstr ""
+
+#: includes/importer.php:600
+msgid "Invalid JSON format. Please check the file syntax and try again."
+msgstr ""
+
+#: includes/importer.php:623
+msgid "Senja Store — Example Content & Liquid Glass Setup"
+msgstr ""
+
+#: includes/importer.php:625
+msgid "Upload a custom JSON content example file or import the bundled starter pages, articles, WooCommerce products, and Liquid Glass presets in one click."
+msgstr ""
+
+#. translators: 1: pages created, 2: posts created, 3: products created, 4: customizer options applied.
+#: includes/importer.php:637
+msgid "Import completed: %1$d page(s), %2$d post(s), %3$d product(s) created, and %4$d Customizer option(s) applied."
+msgstr ""
+
+#. translators: %d: number of skipped duplicate items.
+#: includes/importer.php:648
+msgid "(%d existing item(s) skipped to avoid duplicates.)"
+msgstr ""
+
+#: includes/importer.php:659
+msgid "Upload Content Example (.json)"
+msgstr ""
+
+#: includes/importer.php:660
+msgid "Upload your own Senja Store content example JSON file to populate pages, posts, WooCommerce products, and Liquid Glass theme options."
+msgstr ""
+
+#: includes/importer.php:666
+msgid "Example Content File (.json)"
+msgstr ""
+
+#: includes/importer.php:671
+msgid "Content types to import"
+msgstr ""
+
+#: includes/importer.php:672
+msgid "Import Pages"
+msgstr ""
+
+#: includes/importer.php:673
+msgid "Import Blog Posts"
+msgstr ""
+
+#: includes/importer.php:674
+msgid "Import WooCommerce Products"
+msgstr ""
+
+#: includes/importer.php:674
+msgid "requires WooCommerce"
+msgstr ""
+
+#: includes/importer.php:675
+msgid "Apply Hero & Liquid Glass Options"
+msgstr ""
+
+#: includes/importer.php:679
+msgid "Upload & Import Content Example"
+msgstr ""
+
+#: includes/importer.php:680
+msgid "Download Template (.json)"
+msgstr ""
+
+#: includes/importer.php:686
+msgid "Quick Starter Content & Liquid Glass"
+msgstr ""
+
+#: includes/importer.php:687
+msgid "Want to preview the theme right away? Import the built-in Senja Store example content without uploading a file. Existing items with matching slugs are safely skipped."
+msgstr ""
+
+#: includes/importer.php:697
+msgid "Import Built-in Example Content"
+msgstr ""
+
+#: includes/importer.php:701
+msgid "Liquid Glass Color Options"
+msgstr ""
+
+#: includes/importer.php:702
+msgid "Customize the Liquid Glass palette preset, frosted surface tint, ambient glow colors, opacity, and blur directly in the live Customizer."
+msgstr ""
+
+#: includes/importer.php:704
+msgid "Open Liquid Glass Colors in Customizer"
+msgstr ""
+
+#: includes/importer.php:709
+msgid "Optional Modules"
+msgstr ""
+
+#: includes/importer.php:710
+msgid "Turn individual features on or off. Disabled modules are not loaded at all."
+msgstr ""
+
+#: includes/importer.php:714
+msgid "Optional modules"
+msgstr ""
+
+#: includes/importer.php:715
+msgid "Technical SEO, Open Graph & Schema.org JSON-LD"
+msgstr ""
+
+#: includes/importer.php:716
+msgid "WooCommerce Product SKU Search & Variant Schema"
+msgstr ""
+
+#: includes/importer.php:717
+msgid "Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP)"
+msgstr ""
+
+#: includes/importer.php:718
+msgid "WordPress head & emoji cleanup"
+msgstr ""
+
+#: includes/importer.php:720
+msgid "Save Modules"
+msgstr ""
+
+#: includes/seo.php:45
+msgid "Shop quality products for your home, style and daily life with fast delivery and easy returns."
+msgstr ""
+
+#. translators: 1: archive term name, 2: site name.
+#: includes/seo.php:71
+msgid "Browse %1$s at %2$s."
+msgstr ""
+
+#. translators: 1: search query, 2: site name.
+#: includes/seo.php:78
+msgid "Search results for \"%1$s\" on %2$s."
+msgstr ""
+
+#: includes/seo.php:299
+msgid "Home"
+msgstr ""
+
+#: includes/seo.php:308 includes/seo.php:544 includes/seo.php:550
+msgid "Blog"
+msgstr ""
+
+#. translators: %s: search query.
+#: includes/seo.php:360
+msgid "Search: %s"
+msgstr ""

@@ -263,6 +263,7 @@ function companion_senja_import_customizer_settings( $settings ) {
 		'senja_announcement_text'    => 'sanitize_text_field',
 		'senja_show_categories'      => 'companion_senja_sanitize_checkbox',
 		'senja_show_products'        => 'companion_senja_sanitize_checkbox',
+		'senja_show_product_sku'     => 'companion_senja_sanitize_checkbox',
 		'senja_show_promos'          => 'companion_senja_sanitize_checkbox',
 		'senja_show_trust'           => 'companion_senja_sanitize_checkbox',
 		'senja_show_blog'            => 'companion_senja_sanitize_checkbox',
@@ -434,6 +435,13 @@ function companion_senja_import_example_payload( $data, $options = array() ) {
 			$product->set_slug( $slug );
 			$product->set_status( 'publish' );
 			$product->set_catalog_visibility( 'visible' );
+			if ( ! empty( $item['sku'] ) && method_exists( $product, 'set_sku' ) ) {
+				try {
+					$product->set_sku( sanitize_text_field( (string) $item['sku'] ) );
+				} catch ( Exception $e ) {
+					// Skip duplicate SKU gracefully so import continues cleanly.
+				}
+			}
 			if ( isset( $item['regular_price'] ) && '' !== (string) $item['regular_price'] ) {
 				$reg_price = function_exists( 'wc_format_decimal' ) ? wc_format_decimal( (string) $item['regular_price'] ) : (string) (float) $item['regular_price'];
 				$product->set_regular_price( $reg_price );
@@ -705,6 +713,7 @@ function companion_senja_render_admin_page() {
 					<fieldset>
 						<legend class="screen-reader-text"><?php esc_html_e( 'Optional modules', 'companion-for-senja-store' ); ?></legend>
 						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="companion_senja_modules[seo]" value="1" <?php checked( companion_senja_is_module_enabled( 'seo' ) ); ?>> <?php esc_html_e( 'Technical SEO, Open Graph & Schema.org JSON-LD', 'companion-for-senja-store' ); ?></label>
+						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="companion_senja_modules[sku_search]" value="1" <?php checked( companion_senja_is_module_enabled( 'sku_search' ) ); ?>> <?php esc_html_e( 'WooCommerce Product SKU Search & Variant Schema', 'companion-for-senja-store' ); ?></label>
 						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="companion_senja_modules[agentic]" value="1" <?php checked( companion_senja_is_module_enabled( 'agentic' ) ); ?>> <?php esc_html_e( 'Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP)', 'companion-for-senja-store' ); ?></label>
 						<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="companion_senja_modules[head_cleanup]" value="1" <?php checked( companion_senja_is_module_enabled( 'head_cleanup' ) ); ?>> <?php esc_html_e( 'WordPress head & emoji cleanup', 'companion-for-senja-store' ); ?></label>
 					</fieldset>
