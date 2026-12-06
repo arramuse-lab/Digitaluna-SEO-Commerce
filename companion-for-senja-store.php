@@ -3,7 +3,7 @@
  * Plugin Name: Companion for Senja Store
  * Plugin URI:  https://github.com/arramuse-lab/SenjaStore-WordPressTheme
  * Description: Companion plugin for the Senja Store WordPress theme by Arramuse Lab. Adds JSON example content upload/import, Technical SEO & Schema.org JSON-LD, Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP), and optional WordPress head cleanup.
- * Version:     1.2.0
+ * Version:     1.2.3
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author:      Komara
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COMPANION_SENJA_VERSION', '1.2.0' );
+define( 'COMPANION_SENJA_VERSION', '1.2.3' );
 define( 'COMPANION_SENJA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COMPANION_SENJA_URL', plugin_dir_url( __FILE__ ) );
 

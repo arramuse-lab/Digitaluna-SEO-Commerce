@@ -4,7 +4,7 @@ Tags: woocommerce, starter content, schema, llms.txt, webmcp
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,7 +55,8 @@ Plugin settings and cached data are removed. Content you imported (pages, posts,
 
 == Changelog ==
 
-= 1.2.0 =
+= 1.2.3 =
+* Synced companion release version with Senja Store v1.2.3.
 * Added dedicated WooCommerce Product SKU Search & Variant Schema module (`includes/sku-search.php`) with its own on/off switch in `Appearance → Senja Store Importer`.
 * Enriched WooCommerce Product JSON-LD with `sku`, `mpn`, and `hasVariant` variation SKU offers (`price`, `priceCurrency`, `availability`, `MerchantReturnPolicy`).
 * Upgraded 5-plugin SEO Auto-Yield detection (Yoast SEO, Rank Math, AIOSEO, SEOPress, The SEO Framework) and added `companion_senja_has_seo_plugin` filter.
@@ -79,8 +80,8 @@ Plugin settings and cached data are removed. Content you imported (pages, posts,
 
 == Upgrade Notice ==
 
-= 1.2.0 =
-Adds optional WooCommerce Product SKU Search & Variant Schema (`sku`, `mpn`, `hasVariant`) and physical `llms.txt` yielding.
+= 1.2.3 =
+Synced with Senja Store v1.2.3; adds optional WooCommerce Product SKU Search & Variant Schema (`sku`, `mpn`, `hasVariant`) and physical `llms.txt` yielding.
 
 = 1.1.0 =
 Adds module on/off switches and an uninstall routine. All modules stay enabled by default.
