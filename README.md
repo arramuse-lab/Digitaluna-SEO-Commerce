@@ -6,7 +6,7 @@ Pre-packaged, WordPress.org-ready plugin `.zip` archives kept separate from `mai
 
 | Package | Version | Direct Download | SHA-256 |
 | --- | --- | --- | --- |
-| `companion-for-senja-store.zip` | `1.2.0` | [Download `companion-for-senja-store.zip`](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/raw/releases/v1.2.0/companion-for-senja-store.zip) | `b88b0a541cb660ea1edd86152b0d17473378a2389ecba75321a2c7e83e9881bb` |
+| `companion-for-senja-store.zip` | `1.2.0` | [Download `companion-for-senja-store.zip`](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/raw/releases/v1.2.0/companion-for-senja-store.zip) | `17e8d7cb5855bd8486ef4a75240ab071a76aa27aaf303dbba768942d9ac691e0` |
 | `SHA256SUMS.txt` | `1.2.0` | [View `SHA256SUMS.txt`](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/raw/releases/v1.2.0/SHA256SUMS.txt) | — |
 
 ## v1.1.1
