@@ -1,14 +1,27 @@
-# Digitaluna SEO Commerce
+<p align="center">
+  <img src=".wordpress-org/banner-1544x500.png" alt="Digitaluna SEO Commerce — On-Page SEO Built for High-Converting Ecommerce Stores" width="100%">
+</p>
 
-[![WordPress.org Plugin](https://img.shields.io/badge/WordPress.org-companion--for--senja--store-21759b?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/companion-for-senja-store/)
-[![Release v1.2.0](https://img.shields.io/badge/Version-1.2.0-0052CC?style=flat-square&logo=github&logoColor=white)](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/tag/v1.2.0)
-![WordPress 6.4+ | Tested 7.1](https://img.shields.io/badge/WordPress-6.4%2B%20%7C%20Tested%207.1-21759b?style=flat-square&logo=wordpress&logoColor=white)
-![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white)
-![WooCommerce Compatible](https://img.shields.io/badge/WooCommerce-Compatible-96588a?style=flat-square&logo=woocommerce&logoColor=white)
-[![License: GPLv2 or later](https://img.shields.io/badge/License-GPLv2%20or%20later-0EA66C?style=flat-square)](LICENSE)
+<h1 align="center">Digitaluna SEO Commerce</h1>
 
-![Google Merchant Listings & ProductGroup](https://img.shields.io/badge/Schema.org-ProductGroup%20%7C%20Merchant%20Listings-ea580c?style=flat-square&logo=json&logoColor=white)
-![Agentic Commerce: WebMCP | llms.txt | ARD](https://img.shields.io/badge/Agentic%20Commerce-WebMCP%20%7C%20llms.txt%20%7C%20ARD-0f766e?style=flat-square&logo=googlechrome&logoColor=white)
+<p align="center">
+  <strong>On-Page SEO Built for High-Converting Ecommerce Stores</strong><br>
+  Product &amp; Category SEO, live Google SERP preview, 0–100 score, Google Merchant Listings &amp; <code>ProductGroup</code> variant schema, faceted crawl control, XML sitemap alignment, automatic image ALT, and native WooCommerce SKU search — zero bloat.
+</p>
+
+<p align="center">
+  <a href="https://wordpress.org/plugins/companion-for-senja-store/"><img src="https://img.shields.io/badge/WordPress.org-companion--for--senja--store-21759b?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress.org Plugin"></a>
+  <a href="https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/Version-1.2.0-0052CC?style=flat-square&logo=github&logoColor=white" alt="Version 1.2.0"></a>
+  <img src="https://img.shields.io/badge/WordPress-6.4%2B%20%7C%20Tested%207.1-21759b?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress 6.4+ | Tested 7.1">
+  <img src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white" alt="PHP 7.4+">
+  <img src="https://img.shields.io/badge/WooCommerce-Compatible-96588a?style=flat-square&logo=woocommerce&logoColor=white" alt="WooCommerce Compatible">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv2%20or%20later-0EA66C?style=flat-square" alt="License GPLv2 or later"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Schema.org-ProductGroup%20%7C%20Merchant%20Listings-ea580c?style=flat-square&logo=json&logoColor=white" alt="Google Merchant Listings & ProductGroup">
+  <img src="https://img.shields.io/badge/Agentic%20Commerce-WebMCP%20%7C%20llms.txt%20%7C%20ARD-0f766e?style=flat-square&logo=googlechrome&logoColor=white" alt="Agentic Commerce">
+</p>
 
 **Digitaluna SEO Commerce** is a purpose-built **On-Page SEO plugin specifically for WooCommerce and WordPress ecommerce websites**. Designed around [Search Engine Journal's Ecommerce On-Page SEO Guide](https://www.searchenginejournal.com/ecommerce-guide/on-page-seo/), [Google Search Central's Ecommerce SEO & Merchant Listings documentation](https://developers.google.com/search/docs/specialty/ecommerce), and modern ecommerce SEO standards, it delivers high-impact product, category, structured data, and crawl-budget optimizations with zero SPA bloat, zero telemetry, and zero caching conflicts.
 
@@ -74,13 +87,54 @@
 
 ## Installation
 
-### From WordPress.org
-1. Go to **Plugins → Add New Plugin** and search for **Digitaluna SEO Commerce** (or visit [`wordpress.org/plugins/companion-for-senja-store/`](https://wordpress.org/plugins/companion-for-senja-store/)).
-2. Install and activate, then open **SEO Commerce** in the WordPress Admin sidebar.
+![Digitaluna SEO Commerce — Visual Installation Walkthrough](.wordpress-org/screenshot-6.png)
 
-### From GitHub Release
-1. Download [`companion-for-senja-store.zip`](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/raw/releases/v1.2.0/companion-for-senja-store.zip) from the [v1.2.0 Release](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/tag/v1.2.0).
-2. Upload via **Plugins → Add New Plugin → Upload Plugin** and activate.
+### Minimum Requirements
+- **WordPress:** 6.4 or higher (tested up to 7.1)
+- **PHP:** 7.4 or higher (tested up to PHP 8.3)
+- **WooCommerce (Recommended):** 7.0 or higher (core SEO & Agentic modules also run standalone)
+- **Permalinks:** Pretty Permalinks enabled (**Settings → Permalinks → Post name**)
+
+### Method 1: Install from WordPress.org Plugin Directory (Recommended)
+1. Log in to WordPress Admin and navigate to **Plugins → Add New Plugin**.
+2. Search for **Digitaluna SEO Commerce** (or `companion-for-senja-store`).
+3. Click **Install Now**, then **Activate**.
+4. Click **Settings** under the plugin name, or open **SEO Commerce** in the WordPress Admin sidebar.
+
+### Method 2: Upload Plugin ZIP via WordPress Admin
+1. Download [`companion-for-senja-store.zip`](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/raw/releases/v1.2.0/companion-for-senja-store.zip) from the [v1.2.0 Release](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/tag/v1.2.0) (or WordPress.org).
+2. In WordPress Admin, go to **Plugins → Add New Plugin → Upload Plugin**.
+3. Click **Choose File**, select `companion-for-senja-store.zip`, click **Install Now**, and then **Activate Plugin**.
+
+### Method 3: Install via FTP / SFTP or WP-CLI
+- **FTP / SFTP:** Extract `companion-for-senja-store.zip`, upload the `companion-for-senja-store/` directory to `/wp-content/plugins/`, and activate under **Plugins → Installed Plugins**.
+- **WP-CLI:**
+  ```bash
+  wp plugin install companion-for-senja-store --activate
+  ```
+
+### Post-Installation Setup Checklist
+1. **Verify Clean Ecommerce Permalinks:** Open **Settings → Permalinks**, select **Post name** (and confirm WooCommerce Product permalinks use a clean base such as `/product/`), then click **Save Changes** to flush rewrite rules for clean canonical URLs and `/llms.txt` / `/.well-known/ard.json`.
+2. **Titles & Meta Templates:** Open **SEO Commerce → Titles & Meta** to pick your title separator and review smart-tag templates (`{title}`, `{brand}`, `{sku}`, `{price}`, `{category}`).
+3. **Google Merchant Listings Schema:** Open **SEO Commerce → Merchant Schema** to confirm **ProductGroup** variants are enabled, set your default Brand, configure **MerchantReturnPolicy**, and optionally enable **OfferShippingDetails**.
+4. **Crawl, Facets, Stock & Sitemaps:** Open **SEO Commerce → Crawl, Facets & Stock** to choose clean canonicalization or `noindex, follow` for filter/sort URLs, keep empty categories & Cart/Checkout/My Account `noindex`, align Core XML Sitemaps, and enable Product Image Auto-ALT.
+5. **Optimize Products & Categories:** Edit top Products and Product Categories to set Focus Keywords, review the live SERP preview and **0–100 On-Page Score**, fill Brand/GTIN/MPN identifiers, and add Bottom Category SEO Copy.
+
+---
+
+## Screenshots
+
+| Titles & Meta Templates | Product On-Page SEO Metabox & SERP Preview |
+| --- | --- |
+| ![Titles & Meta Templates](.wordpress-org/screenshot-1.png) | ![Product On-Page SEO Metabox](.wordpress-org/screenshot-2.png) |
+
+| Google Merchant & ProductGroup Schema | Crawl, Facets, Stock, Sitemap & Auto-ALT |
+| --- | --- |
+| ![Merchant Schema Settings](.wordpress-org/screenshot-3.png) | ![Crawl, Facets & Stock Settings](.wordpress-org/screenshot-4.png) |
+
+| Product Category SEO & Bottom Buying Guide | Installation Walkthrough |
+| --- | --- |
+| ![Product Category On-Page SEO](.wordpress-org/screenshot-5.png) | ![Installation Walkthrough](.wordpress-org/screenshot-6.png) |
 
 ---
 

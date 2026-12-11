@@ -35,10 +35,42 @@ This plugin does not contact any external service, does not track users, and doe
 
 == Installation ==
 
-1. Install **Digitaluna SEO Commerce** from the WordPress.org Plugin Directory (`companion-for-senja-store`), or upload `companion-for-senja-store.zip` via **Plugins → Add New Plugin → Upload Plugin**.
-2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Open **SEO Commerce** in the WordPress Admin sidebar to configure Title & Meta templates, Google Merchant Listings (Shipping & Return policies), Faceted Navigation & Stock rules, and active modules.
-4. Edit any WooCommerce Product or Product Category to optimize its Focus Keyword, live SERP snippet, identifiers (Brand/GTIN/MPN), Bottom Category SEO Copy, and 0–100 On-Page SEO Score.
+*Tip: See **Screenshot 6** in the Screenshots section for a visual step-by-step installation walkthrough inside the WordPress Admin dashboard.*
+
+= Minimum Requirements =
+
+* **WordPress:** 6.4 or higher (tested up to 7.1)
+* **PHP:** 7.4 or higher (tested up to PHP 8.3)
+* **WooCommerce (Recommended):** 7.0 or higher for Product metabox identifiers, `ProductGroup` / Merchant Listings schema, Category bottom copy, faceted filter controls, and SKU search (core SEO & Agentic modules also run standalone without WooCommerce)
+* **Permalinks:** Pretty Permalinks enabled (**Settings -> Permalinks -> Post name**)
+
+= Method 1: Automatic Installation from WordPress Admin (Recommended) =
+
+1. Log in to your WordPress Admin dashboard and navigate to **Plugins -> Add New Plugin**.
+2. Type **Digitaluna SEO Commerce** (or `companion-for-senja-store`) into the **Search plugins...** box.
+3. Locate **Digitaluna SEO Commerce** by Komara and click **Install Now**.
+4. Once installation completes, click **Activate**.
+5. Click **Settings** under the plugin name (or open **SEO Commerce** in the WordPress Admin sidebar).
+
+= Method 2: Manual Upload via WordPress Admin (ZIP File) =
+
+1. Download `companion-for-senja-store.zip` from WordPress.org or the [GitHub Releases](https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/releases/latest) page.
+2. In your WordPress Admin dashboard, go to **Plugins -> Add New Plugin** and click **Upload Plugin** at the top of the screen.
+3. Click **Choose File**, select `companion-for-senja-store.zip`, and click **Install Now**.
+4. When the upload finishes, click **Activate Plugin**.
+
+= Method 3: Manual Installation via FTP / SFTP or WP-CLI =
+
+* **Via FTP / SFTP:** Extract `companion-for-senja-store.zip` locally, upload the entire `companion-for-senja-store` directory to `/wp-content/plugins/` on your server, then go to **Plugins -> Installed Plugins** and click **Activate**.
+* **Via WP-CLI:** Run `wp plugin install companion-for-senja-store --activate` from your WordPress root directory.
+
+= Recommended Post-Installation Checklist =
+
+1. **Verify Clean Ecommerce Permalinks:** Navigate to **Settings -> Permalinks**, select **Post name** (and verify WooCommerce Product permalinks use a clean structure such as `/product/`), then click **Save Changes** to flush rewrite rules for clean canonicals and `/llms.txt`.
+2. **Titles & Meta Templates:** Open **SEO Commerce -> Titles & Meta** to choose your title separator and review smart-tag templates (`{title}`, `{brand}`, `{sku}`, `{price}`, `{category}`).
+3. **Google Merchant Listings Schema:** Open **SEO Commerce -> Merchant Schema** to confirm **ProductGroup** variants are enabled, set your default Brand, configure **MerchantReturnPolicy** (ISO-2 country, return days, method, fees), and optionally enable **OfferShippingDetails**.
+4. **Crawl, Facets, Stock & Sitemaps:** Open **SEO Commerce -> Crawl, Facets & Stock** to select clean canonicalization or `noindex, follow` for filter/sort URLs, verify empty category auto-`noindex`, Cart/Checkout/My Account `noindex`, Core XML Sitemap alignment, and Automatic Product Image ALT.
+5. **Optimize Key Products & Categories:** Edit your top WooCommerce Products and Product Categories to set Focus Keywords, inspect the live Google SERP preview & **0–100 On-Page Score**, add GTIN/MPN/Brand identifiers, and write a Bottom Category SEO Description.
 
 == Frequently Asked Questions ==
 
@@ -61,6 +93,15 @@ Google Search Central advises against sending mixed signals (`noindex` plus a cr
 = What happens when I delete the plugin? =
 
 All plugin options, cached transients, and plugin-owned SEO post/term metadata are removed cleanly via native WordPress APIs. Your products, categories, orders, and theme settings remain untouched.
+
+== Screenshots ==
+
+1. SEO Commerce — Titles & Meta Templates Dashboard: configure title separator and scalable smart-tag templates for Products, Categories, Shop archive, and Blog content.
+2. Product On-Page SEO Metabox — live Desktop and Mobile Google SERP preview (with rating stars, price, and stock status), real-time 0-100 Ecommerce SEO Score, 12-point checklist, and Keyword Cannibalization guard.
+3. Google Merchant Listings & ProductGroup Variant Schema — configure ProductGroup variable product markup, default Brand, Item Condition, MerchantReturnPolicy, and OfferShippingDetails.
+4. Crawl, Faceted Navigation, Out-of-Stock, XML Sitemap & Image Auto-ALT Controls — prevent crawl-budget waste on filter/sort URLs, auto-noindex empty categories and Cart/Checkout, align Core XML Sitemaps, and fill missing product image ALT text.
+5. Product Category On-Page SEO & Bottom Buying Guide Editor — custom Focus Keyword, SEO Title, Meta Description, Canonical, noindex, and page-1 Bottom SEO Description rendered below the WooCommerce product grid.
+6. Installation Walkthrough — step-by-step guide to installing via WordPress.org Plugin Directory, ZIP upload, or WP-CLI, activating the plugin, and completing initial ecommerce SEO setup.
 
 == Changelog ==
 

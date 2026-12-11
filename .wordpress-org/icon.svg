@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f7ff"/>
+      <stop offset="100%" stop-color="#e3eeff"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d63ed"/>
+      <stop offset="100%" stop-color="#0b3aa4"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b2b"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <!-- Digitaluna signature top 2-tone bar -->
+  <rect x="0" y="0" width="174" height="8" fill="#1d63ed"/>
+  <rect x="174" y="0" width="82" height="8" fill="#10b981"/>
+
+  <!-- Subtle SEO radar arc behind bag -->
+  <path d="M52 152 A76 76 0 0 1 182 76" fill="none" stroke="#93c5fd" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <path d="M182 76 A76 76 0 0 1 206 130" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Ecommerce Shopping Bag body -->
+  <path d="M96 90 C96 66 112 52 128 52 C144 52 160 66 160 90" fill="none" stroke="#0f172a" stroke-width="12" stroke-linecap="round"/>
+  <rect x="64" y="88" width="128" height="122" rx="22" fill="url(#bag)"/>
+  <!-- Bag sheen -->
+  <path d="M78 102 H178 C181 102 183 105 182 108 L174 134 C145 124 111 124 82 134 L74 108 C73 105 75 102 78 102 Z" fill="#ffffff" opacity="0.14"/>
+
+  <!-- Bag handle rivets -->
+  <circle cx="96" cy="108" r="6" fill="#dbeafe"/>
+  <circle cx="160" cy="108" r="6" fill="#dbeafe"/>
+
+  <!-- Ascending SEO Commerce bars & growth arrow -->
+  <rect x="88" y="164" width="16" height="26" rx="4" fill="#93c5fd"/>
+  <rect x="114" y="148" width="16" height="42" rx="4" fill="#60a5fa"/>
+  <rect x="140" y="132" width="16" height="58" rx="4" fill="url(#arrow)"/>
+
+  <!-- Dynamic growth arrow & commerce badge -->
+  <path d="M84 156 L122 136 L146 144 L198 96" fill="none" stroke="url(#spark)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="208,86 180,91 200,114" fill="url(#spark)"/>
+
+  <!-- Verified SEO check pill -->
+  <circle cx="186" cy="186" r="24" fill="#10b981" stroke="#ffffff" stroke-width="5"/>
+  <path d="M175 186 L183 194 L198 178" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
