@@ -2,13 +2,17 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Digitaluna SEO Commerce 1.1.1\n"
+"Project-Id-Version: Digitaluna SEO Commerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/issues\n"
-"POT-Creation-Date: 2026-12-11 08:25+0000\n"
+"POT-Creation-Date: 2026-12-11 09:30+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: companion-for-senja-store\n"
+
+#: companion-for-senja-store.php:349
+msgid "Settings"
+msgstr ""
 
 #: includes/agentic.php:42
 msgid "Submit a reader comment on the current article (requires user confirmation)"
@@ -38,215 +42,778 @@ msgstr ""
 msgid "Your email address (not published)"
 msgstr ""
 
-#: includes/importer.php:24 includes/importer.php:25
-msgid "Digitaluna SEO Commerce"
+#: includes/meta-box.php:129
+msgid "(Untitled)"
 msgstr ""
 
-#: includes/importer.php:217
-msgid "Senja Store Example Image"
+#: includes/meta-box.php:323
+msgid "Digitaluna SEO Commerce — On-Page SEO"
 msgstr ""
 
-#: includes/importer.php:317
-msgid "The example content file must contain a valid JSON object."
+#: includes/meta-box.php:370
+msgid "Ecommerce On-Page SEO Score"
 msgstr ""
 
-#: includes/importer.php:511
-msgid "You do not have permission to download example content."
+#: includes/meta-box.php:374
+msgid "Evaluates keyword placement, title/meta length, unique copy depth, headings, internal links, image ALT, and product identifiers."
 msgstr ""
 
-#: includes/importer.php:518
-msgid "Unable to read example content template file."
+#: includes/meta-box.php:376
+msgid "Evaluates keyword placement, title/meta length, editorial depth, headings, internal links, and featured image ALT."
 msgstr ""
 
-#: includes/importer.php:523
-msgid "Example content template file is invalid."
+#: includes/meta-box.php:386 includes/taxonomy-seo.php:75
+msgid "Keyword Cannibalization Warning:"
 msgstr ""
 
-#: includes/importer.php:528
-msgid "Unable to encode example content template file."
+#: includes/meta-box.php:387
+msgid "Another published page or product category already targets this exact focus keyword. Differentiate search intent so your pages do not compete against each other in Google:"
 msgstr ""
 
-#: includes/importer.php:550
-msgid "You do not have permission to import example content."
+#: includes/meta-box.php:404
+msgid "Snippet & Score"
 msgstr ""
 
-#: includes/importer.php:566
-msgid "Built-in example content file is missing."
+#: includes/meta-box.php:406
+msgid "Product Identifiers"
 msgstr ""
 
-#: includes/importer.php:570
-msgid "Please choose a .json content example file to upload."
+#: includes/meta-box.php:408
+msgid "Indexation & Redirect"
 msgstr ""
 
-#: includes/importer.php:574
-msgid "File upload failed. Please select a valid .json file and try again."
+#: includes/meta-box.php:414
+msgid "Live Google SERP Preview"
 msgstr ""
 
-#: includes/importer.php:579
-msgid "Uploaded file must be between 1 byte and 2 MB."
+#: includes/meta-box.php:416
+msgid "Desktop"
 msgstr ""
 
-#: includes/importer.php:584
-msgid "Only .json example content files are supported."
+#: includes/meta-box.php:417
+msgid "Mobile"
 msgstr ""
 
-#: includes/importer.php:588
-msgid "Uploaded file could not be verified."
+#: includes/meta-box.php:430
+msgid "Focus Keyword (Primary Commercial Query)"
 msgstr ""
 
-#: includes/importer.php:592
-msgid "Unknown import action."
+#: includes/meta-box.php:432
+msgid "e.g., amber cedarwood soy candle"
 msgstr ""
 
-#: includes/importer.php:596
-msgid "The content example file is empty."
+#: includes/meta-box.php:437 includes/taxonomy-seo.php:41 includes/taxonomy-seo.php:101
+msgid "SEO Title"
 msgstr ""
 
-#: includes/importer.php:601
-msgid "Invalid JSON format. Please check the file syntax and try again."
+#: includes/meta-box.php:440
+msgid "Leave blank to use global template (supports {title}, {brand}, {sku}, {price}, {category}, {sep}, {site_name})"
 msgstr ""
 
-#: includes/importer.php:624
-msgid "Digitaluna SEO Commerce — SEO Modules & Starter Content"
+#: includes/meta-box.php:445 includes/taxonomy-seo.php:108
+msgid "Meta Description"
 msgstr ""
 
-#: includes/importer.php:626
-msgid "Manage Technical SEO, WooCommerce Product SKU search, Agentic Browsing, and head cleanup modules, or import starter pages, articles, WooCommerce products, and Senja Store Liquid Glass presets in one click."
+#: includes/meta-box.php:448
+msgid "Summarize key product features, price/shipping benefits, and a clear call to action (120–155 characters)."
 msgstr ""
 
-#. translators: 1: pages created, 2: posts created, 3: products created, 4: customizer options applied.
-#: includes/importer.php:637
-msgid "Import completed: %1$d page(s), %2$d post(s), %3$d product(s) created, and %4$d Customizer option(s) applied."
+#: includes/meta-box.php:451
+msgid "On-Page Ecommerce SEO Checklist"
 msgstr ""
 
-#. translators: %d: number of skipped duplicate items.
-#: includes/importer.php:648
-msgid "(%d existing item(s) skipped to avoid duplicates.)"
+#: includes/meta-box.php:458
+msgid "Merchant Listings identifiers used in Schema.org Product / ProductGroup JSON-LD for Google Shopping and Product Rich Results."
 msgstr ""
 
-#: includes/importer.php:659
-msgid "Upload Content Example (.json)"
+#: includes/meta-box.php:462
+msgid "Product Brand"
 msgstr ""
 
-#: includes/importer.php:660
-msgid "Upload your own Senja Store content example JSON file to populate pages, posts, WooCommerce products, and Liquid Glass theme options."
+#: includes/meta-box.php:464
+msgid "Overrides product_brand taxonomy and default store brand."
 msgstr ""
 
-#: includes/importer.php:666
-msgid "Example Content File (.json)"
+#: includes/meta-box.php:467
+msgid "GTIN / EAN / UPC / ISBN"
 msgstr ""
 
-#: includes/importer.php:671
-msgid "Content types to import"
+#: includes/meta-box.php:469
+msgid "Auto-mapped to gtin8, gtin12, gtin13, or gtin14 by length. Falls back to WooCommerce Global Unique ID if blank."
 msgstr ""
 
-#: includes/importer.php:672
-msgid "Import Pages"
+#: includes/meta-box.php:472
+msgid "MPN (Manufacturer Part Number)"
 msgstr ""
 
-#: includes/importer.php:673
-msgid "Import Blog Posts"
+#: includes/meta-box.php:473
+msgid "Falls back to product SKU if blank"
 msgstr ""
 
-#: includes/importer.php:674
-msgid "Import WooCommerce Products"
+#: includes/meta-box.php:476
+msgid "Item Condition"
 msgstr ""
 
-#: includes/importer.php:674
-msgid "requires WooCommerce"
+#: includes/meta-box.php:478
+msgid "Use global default"
 msgstr ""
 
-#: includes/importer.php:675
-msgid "Apply Hero & Liquid Glass Options"
+#: includes/meta-box.php:479 includes/settings.php:486
+msgid "New (NewCondition)"
 msgstr ""
 
-#: includes/importer.php:679
-msgid "Upload & Import Content Example"
+#: includes/meta-box.php:480 includes/settings.php:487
+msgid "Refurbished (RefurbishedCondition)"
 msgstr ""
 
-#: includes/importer.php:680
-msgid "Download Template (.json)"
+#: includes/meta-box.php:481 includes/settings.php:488
+msgid "Used (UsedCondition)"
 msgstr ""
 
-#: includes/importer.php:686
-msgid "Quick Starter Content & Liquid Glass"
+#: includes/meta-box.php:482 includes/settings.php:489
+msgid "Damaged (DamagedCondition)"
 msgstr ""
 
-#: includes/importer.php:687
-msgid "Want to preview the theme right away? Import the built-in Senja Store example content without uploading a file. Existing items with matching slugs are safely skipped."
+#: includes/meta-box.php:491 includes/taxonomy-seo.php:133
+msgid "Custom Canonical URL"
 msgstr ""
 
-#: includes/importer.php:697
-msgid "Import Built-in Example Content"
+#: includes/meta-box.php:493
+msgid "Leave blank to use the self-referencing permalink (recommended by Google Search Central)."
 msgstr ""
 
-#: includes/importer.php:701
-msgid "Liquid Glass Color Options"
+#: includes/meta-box.php:497
+msgid "Search Engine Indexation"
 msgstr ""
 
-#: includes/importer.php:702
-msgid "Customize the Liquid Glass palette preset, frosted surface tint, ambient glow colors, opacity, and blur directly in the live Customizer."
+#: includes/meta-box.php:500
+msgid "Noindex (hide from Google Search & Core XML Sitemaps)"
 msgstr ""
 
-#: includes/importer.php:704
-msgid "Open Liquid Glass Colors in Customizer"
+#: includes/meta-box.php:504
+msgid "Nofollow links on this page"
 msgstr ""
 
-#: includes/importer.php:709
-msgid "Optional Modules"
+#: includes/meta-box.php:509
+msgid "Discontinued / Replacement 301 Redirect URL (Same-Site)"
 msgstr ""
 
-#: includes/importer.php:710
-msgid "Turn individual features on or off. Disabled modules are not loaded at all."
+#: includes/meta-box.php:511
+msgid "For permanently discontinued products: enter a same-site category or replacement product URL to send a 301 Permanent Redirect and preserve backlink equity."
 msgstr ""
 
-#: includes/importer.php:714
-msgid "Optional modules"
+#: includes/meta-box.php:608
+msgid "SEO Score"
 msgstr ""
 
-#: includes/importer.php:715
-msgid "Technical SEO, Open Graph & Schema.org JSON-LD"
+#: includes/meta-box.php:637
+msgid "noindex"
 msgstr ""
 
-#: includes/importer.php:716
-msgid "WooCommerce Product SKU Search & Variant Schema"
+#. translators: %d: current archive page number.
+#: includes/seo.php:42
+msgid "Page %d "
 msgstr ""
 
-#: includes/importer.php:717
-msgid "Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP)"
+#: includes/seo.php:80
+msgid "Shop"
 msgstr ""
 
-#: includes/importer.php:718
-msgid "WordPress head & emoji cleanup"
-msgstr ""
-
-#: includes/importer.php:720
-msgid "Save Modules"
-msgstr ""
-
-#: includes/seo.php:45
-msgid "Shop quality products for your home, style and daily life with fast delivery and easy returns."
+#: includes/seo.php:172
+msgid "Shop quality products online with transparent pricing, fast shipping, and easy returns."
 msgstr ""
 
 #. translators: 1: archive term name, 2: site name.
-#: includes/seo.php:71
+#: includes/seo.php:238
 msgid "Browse %1$s at %2$s."
 msgstr ""
 
 #. translators: 1: search query, 2: site name.
-#: includes/seo.php:78
+#: includes/seo.php:246
 msgid "Search results for \"%1$s\" on %2$s."
 msgstr ""
 
-#: includes/seo.php:299
+#: includes/seo.php:504
 msgid "Home"
 msgstr ""
 
-#: includes/seo.php:308 includes/seo.php:544 includes/seo.php:550
+#: includes/seo.php:513 includes/seo.php:797 includes/seo.php:803
 msgid "Blog"
 msgstr ""
 
 #. translators: %s: search query.
-#: includes/seo.php:360
+#: includes/seo.php:565
 msgid "Search: %s"
+msgstr ""
+
+#: includes/settings.php:20 includes/settings.php:337
+msgid "Digitaluna SEO Commerce"
+msgstr ""
+
+#: includes/settings.php:21
+msgid "SEO Commerce"
+msgstr ""
+
+#: includes/settings.php:122
+msgid "In stock"
+msgstr ""
+
+#: includes/settings.php:123
+msgid "Out of stock"
+msgstr ""
+
+#: includes/settings.php:124
+msgid "Available on backorder"
+msgstr ""
+
+#: includes/settings.php:125
+msgid "reviews"
+msgstr ""
+
+#: includes/settings.php:126
+msgid "Good"
+msgstr ""
+
+#: includes/settings.php:127
+msgid "Needs work"
+msgstr ""
+
+#: includes/settings.php:128
+msgid "Missing"
+msgstr ""
+
+#: includes/settings.php:129
+msgid "Strong Ecommerce On-Page SEO"
+msgstr ""
+
+#: includes/settings.php:130
+msgid "Improvable On-Page SEO"
+msgstr ""
+
+#: includes/settings.php:131
+msgid "Needs On-Page Optimization"
+msgstr ""
+
+#: includes/settings.php:132
+msgid "Focus keyword is set"
+msgstr ""
+
+#: includes/settings.php:133
+msgid "Focus keyword appears in SEO title"
+msgstr ""
+
+#: includes/settings.php:134
+msgid "SEO title length is optimal (30–60 characters)"
+msgstr ""
+
+#: includes/settings.php:135
+msgid "Focus keyword appears in meta description"
+msgstr ""
+
+#: includes/settings.php:136
+msgid "Meta description length is optimal (120–155 characters)"
+msgstr ""
+
+#: includes/settings.php:137
+msgid "Focus keyword appears in URL slug"
+msgstr ""
+
+#: includes/settings.php:138
+msgid "Focus keyword appears in content / intro"
+msgstr ""
+
+#: includes/settings.php:140
+msgid "Unique product copy depth (200+ words recommended)"
+msgstr ""
+
+#: includes/settings.php:141
+msgid "Editorial content depth (300+ words recommended)"
+msgstr ""
+
+#: includes/settings.php:142
+msgid "Structured subheadings (H2/H3) used in content"
+msgstr ""
+
+#: includes/settings.php:143
+msgid "Internal link to store category/product/guide present"
+msgstr ""
+
+#: includes/settings.php:144
+msgid "Featured image present with descriptive ALT text"
+msgstr ""
+
+#: includes/settings.php:146
+msgid "Product identifiers configured (SKU, price, brand/GTIN)"
+msgstr ""
+
+#: includes/settings.php:147
+msgid "Focus keyword appears in page H1 title"
+msgstr ""
+
+#: includes/settings.php:148
+msgid "Write a clear, transactional meta description highlighting key product benefits, pricing, shipping, or return guarantees (120–155 characters)."
+msgstr ""
+
+#: includes/settings.php:321
+msgid "Titles & Meta"
+msgstr ""
+
+#: includes/settings.php:322
+msgid "Merchant Schema"
+msgstr ""
+
+#: includes/settings.php:323
+msgid "Crawl, Facets & Stock"
+msgstr ""
+
+#: includes/settings.php:324
+msgid "Modules"
+msgstr ""
+
+#: includes/settings.php:338
+msgid "Focused On-Page SEO for WooCommerce & WordPress ecommerce stores — Product & Category metadata, Google Merchant Listings & ProductGroup variants, faceted navigation & stock controls, and native SKU search."
+msgstr ""
+
+#: includes/settings.php:343
+msgid "WooCommerce Active"
+msgstr ""
+
+#: includes/settings.php:345
+msgid "WooCommerce Not Active"
+msgstr ""
+
+#: includes/settings.php:348
+msgid "Auto-Yield Active (External SEO Plugin)"
+msgstr ""
+
+#: includes/settings.php:357
+msgid "Another major SEO plugin (Yoast SEO, Rank Math, AIOSEO, SEOPress, or The SEO Framework) is active. Core title/meta/graph output is automatically yielded to prevent duplicate tags, while WooCommerce Merchant Schema, SKU Search, Faceted Crawl Controls, and Image ALT continue working cleanly."
+msgstr ""
+
+#: includes/settings.php:361
+msgid "SEO Commerce sections"
+msgstr ""
+
+#: includes/settings.php:383
+msgid "Title & Meta Description Templates"
+msgstr ""
+
+#: includes/settings.php:384
+msgid "Define scalable on-page title and meta description patterns for product pages, category pages, your main shop archive, and blog content. Per-product and per-category overrides always take priority."
+msgstr ""
+
+#: includes/settings.php:387
+msgid "Available Smart Tags:"
+msgstr ""
+
+#: includes/settings.php:393
+msgid "Title Separator"
+msgstr ""
+
+#: includes/settings.php:403
+msgid "Product Page Title Template"
+msgstr ""
+
+#: includes/settings.php:406
+msgid "Recommended: include product keyword/name and brand or store name within 50–60 characters (e.g., {title} {sep} {brand} {sep} {site_name})."
+msgstr ""
+
+#: includes/settings.php:410
+msgid "Product Meta Description Template"
+msgstr ""
+
+#: includes/settings.php:413
+msgid "Highlight benefits, price ({price}), SKU ({sku}), and shipping/return details within 120–155 characters."
+msgstr ""
+
+#: includes/settings.php:417
+msgid "Product Category Title Template"
+msgstr ""
+
+#: includes/settings.php:423
+msgid "Product Category Meta Description"
+msgstr ""
+
+#: includes/settings.php:429
+msgid "Shop Archive Title Template"
+msgstr ""
+
+#: includes/settings.php:435
+msgid "Shop Archive Meta Description"
+msgstr ""
+
+#: includes/settings.php:441
+msgid "Blog Post & Page Title Template"
+msgstr ""
+
+#: includes/settings.php:447
+msgid "Blog Post & Page Meta Description"
+msgstr ""
+
+#: includes/settings.php:454
+msgid "Save Title & Meta Templates"
+msgstr ""
+
+#: includes/settings.php:462
+msgid "Google Merchant Listings & Product Variants Schema"
+msgstr ""
+
+#: includes/settings.php:463
+msgid "Enrich WooCommerce Product structured data with Google Merchant Listings properties: ProductGroup variants (variesBy, productGroupID, hasVariant), brand, GTIN/MPN, strikethrough sale pricing, OfferShippingDetails, and MerchantReturnPolicy."
+msgstr ""
+
+#: includes/settings.php:467
+msgid "Variable Products Schema"
+msgstr ""
+
+#: includes/settings.php:471
+msgid "Emit Google-recommended ProductGroup markup with variesBy, productGroupID, and hasVariant offers for WooCommerce variable products"
+msgstr ""
+
+#: includes/settings.php:476
+msgid "Default Store Brand"
+msgstr ""
+
+#: includes/settings.php:479
+msgid "Used when a product does not specify a custom Brand or product_brand taxonomy term. Falls back to the site name if empty."
+msgstr ""
+
+#: includes/settings.php:483
+msgid "Default Item Condition"
+msgstr ""
+
+#: includes/settings.php:496
+msgid "Merchant Return Policy (MerchantReturnPolicy)"
+msgstr ""
+
+#: includes/settings.php:499
+msgid "Enable Return Policy Schema"
+msgstr ""
+
+#: includes/settings.php:503
+msgid "Output hasMerchantReturnPolicy on Organization/OnlineStore and physical product offers"
+msgstr ""
+
+#: includes/settings.php:508
+msgid "Applicable Country (ISO-2)"
+msgstr ""
+
+#: includes/settings.php:511
+msgid "Two-letter ISO 3166-1 alpha-2 country code (e.g. US, ID, GB, SG). Leave empty to auto-detect from WooCommerce base country."
+msgstr ""
+
+#: includes/settings.php:515
+msgid "Return Window (Days)"
+msgstr ""
+
+#: includes/settings.php:521
+msgid "Return Method"
+msgstr ""
+
+#: includes/settings.php:524
+msgid "Return by mail"
+msgstr ""
+
+#: includes/settings.php:525
+msgid "Return in store"
+msgstr ""
+
+#: includes/settings.php:526
+msgid "Return at kiosk"
+msgstr ""
+
+#: includes/settings.php:531
+msgid "Return Fees"
+msgstr ""
+
+#: includes/settings.php:534
+msgid "Free return"
+msgstr ""
+
+#: includes/settings.php:535
+msgid "Return shipping fees apply"
+msgstr ""
+
+#: includes/settings.php:536
+msgid "Customer responsibility"
+msgstr ""
+
+#: includes/settings.php:543
+msgid "Offer Shipping Details (OfferShippingDetails)"
+msgstr ""
+
+#: includes/settings.php:546
+msgid "Enable Shipping Details Schema"
+msgstr ""
+
+#: includes/settings.php:550
+msgid "Output shippingDetails (rate, destination country, handling time, and transit time) on physical product offers"
+msgstr ""
+
+#: includes/settings.php:555
+msgid "Shipping Destination (ISO-2)"
+msgstr ""
+
+#: includes/settings.php:561
+msgid "Flat Shipping Rate & Currency"
+msgstr ""
+
+#: includes/settings.php:564
+msgid "Shipping currency ISO-3"
+msgstr ""
+
+#: includes/settings.php:565
+msgid "Use 0.00 for free shipping. Currency follows ISO 4217 (e.g. USD, IDR, EUR)."
+msgstr ""
+
+#: includes/settings.php:569
+msgid "Handling Time (Days)"
+msgstr ""
+
+#: includes/settings.php:571 includes/settings.php:579
+msgid "Min:"
+msgstr ""
+
+#: includes/settings.php:573 includes/settings.php:581
+msgid "Max:"
+msgstr ""
+
+#: includes/settings.php:577
+msgid "Transit Time (Days)"
+msgstr ""
+
+#: includes/settings.php:586
+msgid "Save Merchant Schema Settings"
+msgstr ""
+
+#: includes/settings.php:594
+msgid "Faceted Navigation, Out-of-Stock, Sitemap & On-Page Media Controls"
+msgstr ""
+
+#: includes/settings.php:595
+msgid "Prevent crawl-budget waste on filtered/sorted catalog URLs, handle empty categories and unavailable products cleanly, align WordPress Core XML Sitemaps with indexable URLs, and protect image ALT coverage."
+msgstr ""
+
+#: includes/settings.php:599
+msgid "Faceted Filter & Sort URLs"
+msgstr ""
+
+#: includes/settings.php:602
+msgid "Canonicalize to clean category/shop URL (Recommended — avoids mixed noindex + canonical signals)"
+msgstr ""
+
+#: includes/settings.php:603
+msgid "Noindex, follow filtered & sorted URLs (drops thin facet combinations from Google index)"
+msgstr ""
+
+#: includes/settings.php:604
+msgid "Do not modify filtered URLs"
+msgstr ""
+
+#: includes/settings.php:606
+msgid "Automatically detects WooCommerce sort/filter/tracking parameters: orderby, filter_*, query_type_*, min_price, max_price, rating_filter, add-to-cart, utm_*, fbclid, gclid."
+msgstr ""
+
+#: includes/settings.php:610
+msgid "Additional Filter Parameters"
+msgstr ""
+
+#: includes/settings.php:613
+msgid "Comma-separated list of custom query parameter names used by third-party filter plugins."
+msgstr ""
+
+#: includes/settings.php:617
+msgid "Empty Product Categories"
+msgstr ""
+
+#: includes/settings.php:621
+msgid "Automatically set noindex, follow on product categories and tags with 0 products (Google Search Central best practice)"
+msgstr ""
+
+#: includes/settings.php:626
+msgid "Out-of-Stock Products"
+msgstr ""
+
+#: includes/settings.php:629
+msgid "Keep indexed with OutOfStock schema (preserves rankings; use per-product 301 redirect if discontinued)"
+msgstr ""
+
+#: includes/settings.php:630
+msgid "Automatically set noindex, follow and exclude from XML Sitemaps"
+msgstr ""
+
+#: includes/settings.php:635
+msgid "Utility & Transactional Pages"
+msgstr ""
+
+#: includes/settings.php:640
+msgid "Set noindex, follow on WooCommerce Cart, Checkout, and My Account pages"
+msgstr ""
+
+#: includes/settings.php:644
+msgid "Set noindex, follow on site search results and 404 pages"
+msgstr ""
+
+#: includes/settings.php:648
+msgid "Exclude noindexed pages, transactional pages, empty categories, and noindexed out-of-stock products from WordPress Core XML Sitemaps"
+msgstr ""
+
+#: includes/settings.php:656
+msgid "Category Copy & Product Image ALT"
+msgstr ""
+
+#: includes/settings.php:659
+msgid "Bottom Category SEO Content"
+msgstr ""
+
+#: includes/settings.php:663
+msgid "Render the optional Bottom SEO Description below the WooCommerce product grid on category & tag pages"
+msgstr ""
+
+#: includes/settings.php:668
+msgid "Automatic Product Image ALT"
+msgstr ""
+
+#: includes/settings.php:672
+msgid "Automatically populate empty ALT attributes on WooCommerce product images (never overwrites manually set ALT text)"
+msgstr ""
+
+#: includes/settings.php:674
+msgid "Image ALT fallback pattern"
+msgstr ""
+
+#: includes/settings.php:675
+msgid "Tokens: {title}, {brand}, {sku}, {category}, {site_name}."
+msgstr ""
+
+#: includes/settings.php:680
+msgid "Save Crawl & On-Page Controls"
+msgstr ""
+
+#: includes/settings.php:687
+msgid "Active Modules"
+msgstr ""
+
+#: includes/settings.php:688
+msgid "Disabled modules are never loaded at runtime. You can also control modules via the companion_senja_module_enabled filter."
+msgstr ""
+
+#: includes/settings.php:694
+msgid "On-Page Technical SEO & Schema.org @graph"
+msgstr ""
+
+#: includes/settings.php:695
+msgid "Smart title/meta templates, clean canonicals, Open Graph/Twitter Cards, OnlineStore, WebSite, BreadcrumbList, CollectionPage + ItemList, and 5-plugin Auto-Yield."
+msgstr ""
+
+#: includes/settings.php:702
+msgid "Google Merchant Listings & ProductGroup Variants"
+msgstr ""
+
+#: includes/settings.php:703
+msgid "ProductGroup/variesBy/hasVariant markup for variable products, Brand/GTIN/MPN, strikethrough sale prices, OfferShippingDetails, and MerchantReturnPolicy."
+msgstr ""
+
+#: includes/settings.php:710
+msgid "Faceted Navigation, Stock, Sitemap & Image ALT"
+msgstr ""
+
+#: includes/settings.php:711
+msgid "Filter/sort URL hygiene, empty category noindex, out-of-stock lifecycle & 301 redirects, Core XML Sitemap alignment, and missing product image ALT fallback."
+msgstr ""
+
+#: includes/settings.php:718
+msgid "Native WooCommerce Product SKU Search"
+msgstr ""
+
+#: includes/settings.php:719
+msgid "Lets shoppers search simple and variable products directly by SKU using native WooCommerce Data Stores (zero direct SQL)."
+msgstr ""
+
+#: includes/settings.php:726
+msgid "Agentic Commerce (/llms.txt, ARD & WebMCP)"
+msgstr ""
+
+#: includes/settings.php:727
+msgid "Serves dynamic /llms.txt catalog index with product SKUs & prices (yielding to physical files), /.well-known/ard.json, and WebMCP storefront tools."
+msgstr ""
+
+#: includes/settings.php:734
+msgid "WordPress Head & Emoji Cleanup"
+msgstr ""
+
+#: includes/settings.php:735
+msgid "Removes legacy RSD/WLW/generator/shortlink tags and core emoji assets to reduce document payload size."
+msgstr ""
+
+#: includes/settings.php:741
+msgid "Live Discovery Endpoints:"
+msgstr ""
+
+#: includes/settings.php:751
+msgid "Save Active Modules"
+msgstr ""
+
+#: includes/taxonomy-seo.php:36
+msgid "SEO Focus Keyword"
+msgstr ""
+
+#: includes/taxonomy-seo.php:38
+msgid "Primary category keyword (checked for cannibalization against products and other categories)."
+msgstr ""
+
+#: includes/taxonomy-seo.php:43
+msgid "Custom title tag (30–60 chars). Supports {title}, {page}, {sep}, {site_name}."
+msgstr ""
+
+#: includes/taxonomy-seo.php:46
+msgid "SEO Meta Description"
+msgstr ""
+
+#: includes/taxonomy-seo.php:48
+msgid "Compelling category snippet (120–155 chars) highlighting product range, brands, and shipping/returns."
+msgstr ""
+
+#: includes/taxonomy-seo.php:72
+msgid "Digitaluna SEO Commerce — Category On-Page SEO"
+msgstr ""
+
+#: includes/taxonomy-seo.php:76
+msgid "Another published page, product, or category targets this exact focus keyword:"
+msgstr ""
+
+#: includes/taxonomy-seo.php:94
+msgid "Focus Keyword"
+msgstr ""
+
+#: includes/taxonomy-seo.php:97
+msgid "Map broader commercial keywords to category pages and specific SKU/model terms to product pages."
+msgstr ""
+
+#: includes/taxonomy-seo.php:104
+msgid "Optimal length: 30–60 characters. Leave blank to use the global Product Category Title Template."
+msgstr ""
+
+#: includes/taxonomy-seo.php:111
+msgid "Optimal length: 120–155 characters. Summarize product selection, benefits, shipping, and returns."
+msgstr ""
+
+#: includes/taxonomy-seo.php:115
+msgid "Bottom SEO Description (Below Product Grid)"
+msgstr ""
+
+#: includes/taxonomy-seo.php:129
+msgid "Keep the standard top description concise (30–80 words) so products stay above the fold, and place detailed buying guides, H2 subheadings, and internal links here (rendered on page 1 only)."
+msgstr ""
+
+#: includes/taxonomy-seo.php:136
+msgid "Leave blank to use the clean self-referencing category URL."
+msgstr ""
+
+#: includes/taxonomy-seo.php:140
+msgid "Robots Indexation"
+msgstr ""
+
+#: includes/taxonomy-seo.php:144
+msgid "Set noindex, follow on this archive and exclude from Core XML Sitemaps"
 msgstr ""

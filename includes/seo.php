@@ -1,11 +1,10 @@
 <?php
 /**
- * Digitaluna SEO Commerce: Technical SEO, Open Graph, and Schema.org JSON-LD.
+ * Digitaluna SEO Commerce: On-Page Technical SEO, Smart Title/Meta Templates,
+ * Clean Canonicals, Open Graph / Twitter Cards, and Connected Schema.org @graph.
  *
- * Outputs clean JSON-LD matched to page intent (Organization / OnlineStore,
- * WebSite with SearchAction, BlogPosting, WebPage / AboutPage / ContactPage,
- * CollectionPage, BreadcrumbList, and WooCommerce Merchant Listing enhancements)
- * and automatically yields when a dedicated SEO plugin is active.
+ * Automatically yields title, meta, canonical, Open Graph, and core graph output
+ * when Yoast SEO, Rank Math, AIOSEO, SEOPress, or The SEO Framework is active.
  *
  * @package Companion_For_Senja_Store
  */
@@ -31,24 +30,171 @@ function companion_senja_has_seo_plugin() {
 }
 
 /**
+ * Build the template token array for the current view (product, category, shop, post, or page).
+ *
+ * @return array
+ */
+function companion_senja_get_current_template_tokens() {
+	$paged = max( 1, (int) get_query_var( 'paged' ) );
+	$page  = $paged > 1
+		? sprintf(
+			/* translators: %d: current archive page number. */
+			__( 'Page %d ', 'companion-for-senja-store' ),
+			$paged
+		)
+		: '';
+
+	$tokens = array(
+		'title'            => '',
+		'brand'            => '',
+		'sku'              => '',
+		'price'            => '',
+		'category'         => '',
+		'excerpt'          => '',
+		'term_description' => '',
+		'page'             => $page,
+	);
+
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post ) {
+			$tokens['title'] = get_the_title( $post );
+			if ( ! post_password_required( $post ) ) {
+				$raw_excerpt       = has_excerpt( $post ) ? get_the_excerpt( $post ) : strip_shortcodes( $post->post_content );
+				$tokens['excerpt'] = companion_senja_clean_plain_text( $raw_excerpt );
+			}
+			$is_product         = ( 'product' === $post->post_type );
+			$tokens['category'] = companion_senja_get_primary_category_name( $post->ID, $is_product ? 'product_cat' : 'category' );
+
+			if ( $is_product && function_exists( 'wc_get_product' ) ) {
+				$wc_prod = wc_get_product( $post->ID );
+				if ( is_object( $wc_prod ) ) {
+					$tokens['brand'] = companion_senja_get_product_brand( $wc_prod );
+					$tokens['sku']   = method_exists( $wc_prod, 'get_sku' ) ? trim( (string) $wc_prod->get_sku() ) : '';
+					$tokens['price'] = method_exists( $wc_prod, 'get_price_html' ) ? companion_senja_clean_plain_text( $wc_prod->get_price_html() ) : '';
+				}
+			}
+		}
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$shop_id            = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+		$tokens['title']    = $shop_id > 0 ? get_the_title( $shop_id ) : __( 'Shop', 'companion-for-senja-store' );
+		$shop_post          = $shop_id > 0 ? get_post( $shop_id ) : null;
+		$tokens['excerpt']  = ( $shop_post instanceof WP_Post ) ? companion_senja_clean_plain_text( has_excerpt( $shop_post ) ? get_the_excerpt( $shop_post ) : strip_shortcodes( $shop_post->post_content ) ) : '';
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$tokens['title']            = $term->name;
+			$tokens['term_description'] = companion_senja_clean_plain_text( term_description( $term ) );
+		}
+	} elseif ( is_archive() ) {
+		$tokens['title'] = companion_senja_clean_plain_text( get_the_archive_title() );
+	}
+
+	return $tokens;
+}
+
+/**
+ * Resolve custom SEO title or scalable ecommerce title template for the document <title>.
+ *
+ * @param string $title Existing pre-filtered title.
+ * @return string
+ */
+function companion_senja_filter_document_title( $title ) {
+	if ( companion_senja_has_seo_plugin() || '' !== $title ) {
+		return $title;
+	}
+
+	$tokens = companion_senja_get_current_template_tokens();
+
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post ) {
+			$custom = trim( (string) get_post_meta( $post->ID, '_companion_senja_title', true ) );
+			if ( '' !== $custom ) {
+				return companion_senja_render_template( $custom, $tokens );
+			}
+			$tpl_key = ( 'product' === $post->post_type ) ? 'product_title_template' : 'post_title_template';
+			$tpl     = trim( (string) companion_senja_get_setting( $tpl_key, '' ) );
+			if ( '' !== $tpl && ! is_front_page() ) {
+				return companion_senja_render_template( $tpl, $tokens );
+			}
+		}
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$shop_id = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+		$custom  = $shop_id > 0 ? trim( (string) get_post_meta( $shop_id, '_companion_senja_title', true ) ) : '';
+		if ( '' !== $custom ) {
+			return companion_senja_render_template( $custom, $tokens );
+		}
+		$tpl = trim( (string) companion_senja_get_setting( 'shop_title_template', '' ) );
+		if ( '' !== $tpl ) {
+			return companion_senja_render_template( $tpl, $tokens );
+		}
+	} elseif ( is_tax( companion_senja_get_supported_taxonomies() ) ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$custom = trim( (string) get_term_meta( $term->term_id, '_companion_senja_title', true ) );
+			if ( '' !== $custom ) {
+				return companion_senja_render_template( $custom, $tokens );
+			}
+			$tpl = trim( (string) companion_senja_get_setting( 'category_title_template', '' ) );
+			if ( '' !== $tpl ) {
+				return companion_senja_render_template( $tpl, $tokens );
+			}
+		}
+	}
+
+	return $title;
+}
+add_filter( 'pre_get_document_title', 'companion_senja_filter_document_title', 20 );
+
+/**
  * Build a concise, plain-text meta description (up to 160 characters) for the current view.
  *
  * @return string
  */
 function companion_senja_get_meta_description() {
 	$description = '';
+	$tokens      = companion_senja_get_current_template_tokens();
 
 	if ( is_front_page() ) {
-		$hero_sub    = (string) companion_senja_get_theme_option( 'senja_hero_subtitle', '' );
-		$description = '' !== $hero_sub ? $hero_sub : get_bloginfo( 'description', 'display' );
+		$front_id = (int) get_option( 'page_on_front' );
+		if ( $front_id > 0 ) {
+			$custom = trim( (string) get_post_meta( $front_id, '_companion_senja_description', true ) );
+			if ( '' !== $custom ) {
+				$description = companion_senja_render_template( $custom, $tokens );
+			}
+		}
 		if ( '' === $description ) {
-			$description = __( 'Shop quality products for your home, style and daily life with fast delivery and easy returns.', 'companion-for-senja-store' );
+			$hero_sub    = (string) companion_senja_get_theme_option( 'senja_hero_subtitle', '' );
+			$description = '' !== $hero_sub ? $hero_sub : get_bloginfo( 'description', 'display' );
+		}
+		if ( '' === $description ) {
+			$description = __( 'Shop quality products online with transparent pricing, fast shipping, and easy returns.', 'companion-for-senja-store' );
+		}
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$shop_id = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+		$custom  = $shop_id > 0 ? trim( (string) get_post_meta( $shop_id, '_companion_senja_description', true ) ) : '';
+		if ( '' !== $custom ) {
+			$description = companion_senja_render_template( $custom, $tokens );
+		} else {
+			$shop_tpl    = trim( (string) companion_senja_get_setting( 'shop_meta_template', '' ) );
+			$description = '' !== $shop_tpl ? companion_senja_render_template( $shop_tpl, $tokens ) : $tokens['excerpt'];
+		}
+		if ( '' === $description ) {
+			$description = get_bloginfo( 'description', 'display' );
 		}
 	} elseif ( is_home() ) {
 		$posts_page_id = (int) get_option( 'page_for_posts' );
 		$posts_page    = $posts_page_id > 0 ? get_post( $posts_page_id ) : null;
-		if ( $posts_page instanceof WP_Post && ! post_password_required( $posts_page ) && has_excerpt( $posts_page ) ) {
-			$description = get_the_excerpt( $posts_page );
+		if ( $posts_page instanceof WP_Post && ! post_password_required( $posts_page ) ) {
+			$custom = trim( (string) get_post_meta( $posts_page_id, '_companion_senja_description', true ) );
+			if ( '' !== $custom ) {
+				$description = companion_senja_render_template( $custom, $tokens );
+			} elseif ( has_excerpt( $posts_page ) ) {
+				$description = get_the_excerpt( $posts_page );
+			} else {
+				$description = get_bloginfo( 'description', 'display' );
+			}
 		} else {
 			$description = get_bloginfo( 'description', 'display' );
 		}
@@ -58,20 +204,42 @@ function companion_senja_get_meta_description() {
 			if ( post_password_required( $post ) ) {
 				return '';
 			}
-			if ( has_excerpt( $post ) ) {
-				$description = get_the_excerpt( $post );
+			$custom = trim( (string) get_post_meta( $post->ID, '_companion_senja_description', true ) );
+			if ( '' !== $custom ) {
+				$description = companion_senja_render_template( $custom, $tokens );
 			} else {
-				$description = strip_shortcodes( $post->post_content );
+				$tpl_key = ( 'product' === $post->post_type ) ? 'product_meta_template' : 'post_meta_template';
+				$tpl     = trim( (string) companion_senja_get_setting( $tpl_key, '' ) );
+				if ( '' !== $tpl ) {
+					$description = companion_senja_render_template( $tpl, $tokens );
+				}
+				if ( '' === $description ) {
+					$description = has_excerpt( $post ) ? get_the_excerpt( $post ) : strip_shortcodes( $post->post_content );
+				}
 			}
 		}
 	} elseif ( is_category() || is_tag() || is_tax() ) {
-		$term_desc   = term_description();
-		$description = $term_desc ? $term_desc : sprintf(
-			/* translators: 1: archive term name, 2: site name. */
-			__( 'Browse %1$s at %2$s.', 'companion-for-senja-store' ),
-			single_term_title( '', false ),
-			get_bloginfo( 'name' )
-		);
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$custom = trim( (string) get_term_meta( $term->term_id, '_companion_senja_description', true ) );
+			if ( '' !== $custom ) {
+				$description = companion_senja_render_template( $custom, $tokens );
+			} elseif ( is_tax( companion_senja_get_supported_taxonomies() ) ) {
+				$cat_tpl = trim( (string) companion_senja_get_setting( 'category_meta_template', '' ) );
+				if ( '' !== $cat_tpl ) {
+					$description = companion_senja_render_template( $cat_tpl, $tokens );
+				}
+			}
+		}
+		if ( '' === $description ) {
+			$term_desc   = term_description();
+			$description = $term_desc ? $term_desc : sprintf(
+				/* translators: 1: archive term name, 2: site name. */
+				__( 'Browse %1$s at %2$s.', 'companion-for-senja-store' ),
+				single_term_title( '', false ),
+				get_bloginfo( 'name' )
+			);
+		}
 	} elseif ( is_search() ) {
 		$description = sprintf(
 			/* translators: 1: search query, 2: site name. */
@@ -86,8 +254,8 @@ function companion_senja_get_meta_description() {
 	}
 
 	$description = companion_senja_clean_plain_text( $description );
-	if ( function_exists( 'mb_strlen' ) && mb_strlen( $description ) > 160 ) {
-		$description = rtrim( mb_substr( $description, 0, 157 ) ) . '...';
+	if ( function_exists( 'mb_strlen' ) && mb_strlen( $description, 'UTF-8' ) > 160 ) {
+		$description = rtrim( mb_substr( $description, 0, 157, 'UTF-8' ) ) . '...';
 	} elseif ( strlen( $description ) > 160 ) {
 		$description = rtrim( substr( $description, 0, 157 ) ) . '...';
 	}
@@ -96,7 +264,27 @@ function companion_senja_get_meta_description() {
 }
 
 /**
- * Determine the canonical URL for the current request (including non-singular views).
+ * Apply per-post custom canonical URL on singular views via WordPress core's filter.
+ *
+ * @param string  $canonical_url Default core canonical URL.
+ * @param WP_Post $post          Current post object.
+ * @return string
+ */
+function companion_senja_filter_singular_canonical( $canonical_url, $post ) {
+	if ( companion_senja_has_seo_plugin() || ! $post instanceof WP_Post ) {
+		return $canonical_url;
+	}
+	$custom = trim( (string) get_post_meta( $post->ID, '_companion_senja_canonical', true ) );
+	if ( '' !== $custom ) {
+		return $custom;
+	}
+	return $canonical_url;
+}
+add_filter( 'get_canonical_url', 'companion_senja_filter_singular_canonical', 20, 2 );
+
+/**
+ * Determine the clean canonical URL for the current request (including non-singular,
+ * paginated, shop, and filtered/faceted category views).
  *
  * @return string
  */
@@ -107,13 +295,28 @@ function companion_senja_get_current_canonical_url() {
 
 	if ( is_front_page() ) {
 		$url = home_url( '/' );
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$shop_id = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+		$custom  = $shop_id > 0 ? trim( (string) get_post_meta( $shop_id, '_companion_senja_canonical', true ) ) : '';
+		if ( '' !== $custom ) {
+			return $custom;
+		}
+		$url = $shop_id > 0 ? (string) get_permalink( $shop_id ) : (string) get_post_type_archive_link( 'product' );
 	} elseif ( is_home() ) {
 		$posts_page = (int) get_option( 'page_for_posts' );
 		$url        = $posts_page ? (string) get_permalink( $posts_page ) : home_url( '/' );
 	} elseif ( is_category() || is_tag() || is_tax() ) {
 		$term = get_queried_object();
-		$link = $term ? get_term_link( $term ) : '';
-		$url  = is_wp_error( $link ) ? '' : (string) $link;
+		if ( $term instanceof WP_Term ) {
+			$custom = trim( (string) get_term_meta( $term->term_id, '_companion_senja_canonical', true ) );
+			if ( '' !== $custom ) {
+				return $custom;
+			}
+			$link = get_term_link( $term );
+			$url  = is_wp_error( $link ) ? '' : (string) $link;
+		} else {
+			$url = '';
+		}
 	} elseif ( is_author() ) {
 		$url = get_author_posts_url( (int) get_queried_object_id() );
 	} elseif ( is_post_type_archive() ) {
@@ -153,8 +356,10 @@ function companion_senja_get_current_canonical_url() {
 		return '';
 	}
 
-	$paged = max( 1, (int) get_query_var( 'paged' ) );
-	if ( $paged > 1 && ! is_front_page() ) {
+	// On clean paginated listings (not faceted/filtered), emit self-referencing paginated canonical.
+	$is_faceted = function_exists( 'companion_senja_is_faceted_request' ) && companion_senja_is_faceted_request();
+	$paged      = max( 1, (int) get_query_var( 'paged' ) );
+	if ( $paged > 1 && ! is_front_page() && ! $is_faceted ) {
 		if ( get_option( 'permalink_structure' ) && false === strpos( $url, '?' ) ) {
 			$url = user_trailingslashit( trailingslashit( $url ) . 'page/' . $paged );
 		} else {
@@ -166,27 +371,7 @@ function companion_senja_get_current_canonical_url() {
 }
 
 /**
- * Add noindex, follow to WordPress core's single robots meta tag on search and 404 views.
- *
- * @param array $robots Robots directives.
- * @return array
- */
-function companion_senja_filter_robots( $robots ) {
-	if ( companion_senja_has_seo_plugin() ) {
-		return $robots;
-	}
-	if ( is_search() || is_404() ) {
-		$robots['noindex'] = true;
-		if ( empty( $robots['nofollow'] ) ) {
-			$robots['follow'] = true;
-		}
-	}
-	return $robots;
-}
-add_filter( 'wp_robots', 'companion_senja_filter_robots' );
-
-/**
- * Output meta description, non-singular canonical URL, and Open Graph / Twitter tags.
+ * Output meta description, clean non-singular canonical URL, and Open Graph / Twitter tags.
  */
 function companion_senja_output_seo_meta() {
 	if ( companion_senja_has_seo_plugin() ) {
@@ -198,15 +383,17 @@ function companion_senja_output_seo_meta() {
 		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 	}
 
-	// WordPress core prints rel="canonical" on singular pages; cover archives and front page too.
-	$canonical = companion_senja_get_current_canonical_url();
-	if ( ! is_singular() && '' !== $canonical ) {
+	// Emit clean canonical on non-singular views unless omitted to avoid noindex+canonical conflict.
+	$omit_canonical = function_exists( 'companion_senja_should_omit_canonical' ) && companion_senja_should_omit_canonical();
+	$canonical      = companion_senja_get_current_canonical_url();
+	if ( ! is_singular() && ! $omit_canonical && '' !== $canonical ) {
 		echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">' . "\n";
 	}
 
 	// Open Graph and Twitter Card tags.
-	$og_type = is_singular( 'post' ) ? 'article' : 'website';
-	if ( function_exists( 'is_product' ) && is_product() ) {
+	$is_wc_product = function_exists( 'is_product' ) && is_product();
+	$og_type       = is_singular( 'post' ) ? 'article' : 'website';
+	if ( $is_wc_product ) {
 		$og_type = 'product';
 	}
 	$og_title  = companion_senja_clean_plain_text( wp_get_document_title() );
@@ -222,6 +409,21 @@ function companion_senja_output_seo_meta() {
 	echo '<meta property="og:url" content="' . esc_url( $og_url ) . '">' . "\n";
 	echo '<meta property="og:site_name" content="' . esc_attr( $site_name ) . '">' . "\n";
 
+	// Product-specific Open Graph price & stock tags for rich ecommerce social previews.
+	if ( $is_wc_product && function_exists( 'wc_get_product' ) ) {
+		$wc_prod = wc_get_product( get_queried_object_id() );
+		if ( is_object( $wc_prod ) ) {
+			$price = method_exists( $wc_prod, 'get_price' ) ? (string) $wc_prod->get_price() : '';
+			if ( '' !== $price ) {
+				$currency = function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : 'USD';
+				echo '<meta property="product:price:amount" content="' . esc_attr( $price ) . '">' . "\n";
+				echo '<meta property="product:price:currency" content="' . esc_attr( $currency ) . '">' . "\n";
+			}
+			$in_stock = method_exists( $wc_prod, 'is_in_stock' ) && $wc_prod->is_in_stock();
+			echo '<meta property="product:availability" content="' . esc_attr( $in_stock ? 'instock' : 'oos' ) . '">' . "\n";
+		}
+	}
+
 	$image_url    = '';
 	$image_width  = 0;
 	$image_height = 0;
@@ -232,7 +434,17 @@ function companion_senja_output_seo_meta() {
 			$image_width  = (int) $img[1];
 			$image_height = (int) $img[2];
 		}
-	} elseif ( has_custom_logo() ) {
+	} elseif ( is_tax( 'product_cat' ) ) {
+		$term     = get_queried_object();
+		$thumb_id = ( $term instanceof WP_Term ) ? absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) ) : 0;
+		$img      = $thumb_id > 0 ? wp_get_attachment_image_src( $thumb_id, 'large' ) : false;
+		if ( $img ) {
+			$image_url    = $img[0];
+			$image_width  = (int) $img[1];
+			$image_height = (int) $img[2];
+		}
+	}
+	if ( '' === $image_url && has_custom_logo() ) {
 		$logo_id = (int) get_theme_mod( 'custom_logo' );
 		$img     = $logo_id ? wp_get_attachment_image_src( $logo_id, 'full' ) : false;
 		if ( $img ) {
@@ -240,10 +452,6 @@ function companion_senja_output_seo_meta() {
 			$image_width  = (int) $img[1];
 			$image_height = (int) $img[2];
 		}
-	} elseif ( function_exists( 'senja_store_get_option' ) && file_exists( get_template_directory() . '/assets/images/placeholder.jpg' ) ) {
-		$image_url    = get_template_directory_uri() . '/assets/images/placeholder.jpg';
-		$image_width  = 800;
-		$image_height = 600;
 	}
 
 	if ( '' !== $image_url ) {
@@ -267,9 +475,6 @@ add_action( 'wp_head', 'companion_senja_output_seo_meta', 5 );
 
 /**
  * Retrieve cleaned breadcrumb items for BreadcrumbList JSON-LD.
- *
- * Delegates to the Senja Store theme's breadcrumb builder when available so
- * structured data stays in lockstep with visible breadcrumbs.
  *
  * @return array List of arrays with 'name' and 'url' keys.
  */
@@ -373,7 +578,47 @@ function companion_senja_get_breadcrumb_items() {
 }
 
 /**
- * Output Schema.org JSON-LD graph matched precisely to the current page type.
+ * Build an ItemList JSON-LD entity from the currently queried WooCommerce archive products.
+ *
+ * Uses ListItem with URL and name only (never places Product + AggregateRating directly
+ * on category pages, complying with Google Search Central technical guidelines).
+ *
+ * @return array|null
+ */
+function companion_senja_build_archive_item_list() {
+	global $wp_query;
+	if ( ! $wp_query instanceof WP_Query || empty( $wp_query->posts ) ) {
+		return null;
+	}
+
+	$elements = array();
+	$position = 1;
+	foreach ( array_slice( $wp_query->posts, 0, 24 ) as $item_post ) {
+		if ( ! $item_post instanceof WP_Post || 'product' !== $item_post->post_type ) {
+			continue;
+		}
+		$elements[] = array(
+			'@type'    => 'ListItem',
+			'position' => $position,
+			'name'     => companion_senja_clean_plain_text( get_the_title( $item_post ) ),
+			'url'      => (string) get_permalink( $item_post ),
+		);
+		++$position;
+	}
+
+	if ( empty( $elements ) ) {
+		return null;
+	}
+
+	return array(
+		'@type'           => 'ItemList',
+		'numberOfItems'   => count( $elements ),
+		'itemListElement' => $elements,
+	);
+}
+
+/**
+ * Output Schema.org JSON-LD @graph matched precisely to the current ecommerce or editorial page.
  */
 function companion_senja_output_json_ld() {
 	if ( companion_senja_has_seo_plugin() ) {
@@ -408,6 +653,14 @@ function companion_senja_output_json_ld() {
 		}
 	}
 
+	// Nest store-level MerchantReturnPolicy under OnlineStore/Organization per Google Search Central.
+	if ( function_exists( 'companion_senja_build_return_policy_schema' ) ) {
+		$store_return_policy = companion_senja_build_return_policy_schema();
+		if ( is_array( $store_return_policy ) ) {
+			$org_schema['hasMerchantReturnPolicy'] = $store_return_policy;
+		}
+	}
+
 	$website_schema = array(
 		'@type'           => 'WebSite',
 		'@id'             => $site_id,
@@ -427,7 +680,7 @@ function companion_senja_output_json_ld() {
 
 	$graph = array( $org_schema, $website_schema );
 
-	// BreadcrumbList matching visible breadcrumbs (skip on WooCommerce views which output their own).
+	// BreadcrumbList matching visible breadcrumbs (skip on WooCommerce views which emit their own).
 	$is_wc_view  = function_exists( 'is_woocommerce' ) && is_woocommerce();
 	$breadcrumbs = ( ! $is_wc_view && ! is_404() ) ? companion_senja_get_breadcrumb_items() : array();
 	if ( count( $breadcrumbs ) >= 2 ) {
@@ -457,7 +710,7 @@ function companion_senja_output_json_ld() {
 		$graph[] = $breadcrumb_schema;
 	}
 
-	// Page-specific primary entity (avoid duplicating WooCommerce's native Product schema).
+	// Page-specific primary entity (WooCommerce handles single Product / ProductGroup schema separately).
 	if ( is_singular( 'post' ) ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
@@ -556,7 +809,7 @@ function companion_senja_output_json_ld() {
 	} elseif ( is_archive() ) {
 		$archive_url = companion_senja_get_current_canonical_url();
 		if ( '' !== $archive_url ) {
-			$graph[] = array(
+			$collection = array(
 				'@type'       => 'CollectionPage',
 				'@id'         => $archive_url . '#collection',
 				'url'         => $archive_url,
@@ -565,6 +818,13 @@ function companion_senja_output_json_ld() {
 				'inLanguage'  => get_bloginfo( 'language' ),
 				'isPartOf'    => array( '@id' => $site_id ),
 			);
+			if ( ( function_exists( 'is_shop' ) && is_shop() ) || is_tax( companion_senja_get_supported_taxonomies() ) ) {
+				$item_list = companion_senja_build_archive_item_list();
+				if ( is_array( $item_list ) ) {
+					$collection['mainEntity'] = $item_list;
+				}
+			}
+			$graph[] = $collection;
 		}
 	}
 
@@ -584,58 +844,3 @@ function companion_senja_output_json_ld() {
 	}
 }
 add_action( 'wp_head', 'companion_senja_output_json_ld', 6 );
-
-/**
- * Enrich WooCommerce native Product Merchant Listing schema with return policy
- * and itemCondition matching visible storefront trust bar details.
- *
- * @param array      $markup  Existing WooCommerce product schema.
- * @param WC_Product $product Product object.
- * @return array
- */
-function companion_senja_enrich_wc_product_schema( $markup, $product ) {
-	if ( empty( $markup['brand'] ) ) {
-		$markup['brand'] = array(
-			'@type' => 'Brand',
-			'name'  => companion_senja_clean_plain_text( get_bloginfo( 'name' ) ),
-		);
-	}
-
-	$is_virtual = ( is_object( $product ) && method_exists( $product, 'is_virtual' ) && $product->is_virtual() );
-
-	if ( ! $is_virtual && ! empty( $markup['offers'] ) && is_array( $markup['offers'] ) ) {
-		$country       = ( function_exists( 'WC' ) && WC()->countries ) ? (string) WC()->countries->get_base_country() : '';
-		$return_policy = ( '' !== $country && companion_senja_get_theme_option( 'senja_show_trust', true ) )
-			? array(
-				'@type'                => 'MerchantReturnPolicy',
-				'applicableCountry'    => $country,
-				'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
-				'merchantReturnDays'   => 30,
-				'returnMethod'         => 'https://schema.org/ReturnByMail',
-				'returnFees'           => 'https://schema.org/FreeReturn',
-			)
-			: null;
-
-		$apply_offer_enrichment = function ( &$offer ) use ( $return_policy ) {
-			if ( is_array( $offer ) && isset( $offer['@type'] ) ) {
-				if ( empty( $offer['itemCondition'] ) ) {
-					$offer['itemCondition'] = 'https://schema.org/NewCondition';
-				}
-				if ( null !== $return_policy && empty( $offer['hasMerchantReturnPolicy'] ) ) {
-					$offer['hasMerchantReturnPolicy'] = $return_policy;
-				}
-			}
-		};
-
-		if ( isset( $markup['offers']['@type'] ) ) {
-			$apply_offer_enrichment( $markup['offers'] );
-		} else {
-			foreach ( $markup['offers'] as $idx => $offer ) {
-				$apply_offer_enrichment( $markup['offers'][ $idx ] );
-			}
-		}
-	}
-
-	return $markup;
-}
-add_filter( 'woocommerce_structured_data_product', 'companion_senja_enrich_wc_product_schema', 10, 2 );
