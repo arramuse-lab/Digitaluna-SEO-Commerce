@@ -1,0 +1,129 @@
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - '[0-9]*.[0-9]*.[0-9]*'
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+      - '!*-*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to deploy (leave empty to use Stable tag from readme.txt)'
+        required: false
+        type: string
+        default: ''
+      dry_run:
+        description: 'Dry run only (verify files without committing to WordPress.org SVN)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    name: Validate & deploy plugin to WordPress.org SVN
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP for syntax check
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+
+      - name: Lint PHP files
+        run: |
+          find . -name '*.php' -not -path './.git/*' -not -path './dist/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Resolve and validate release version
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          STABLE_TAG=$(awk -F': *' '/^Stable tag:/ {gsub(/\r/, "", $2); print $2; exit}' readme.txt)
+          PLUGIN_VER=$(awk -F': *' '/^ \* Version:/ {gsub(/\r/, "", $2); print $2; exit}' companion-for-senja-store.php)
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TARGET_VERSION="${INPUT_VERSION#v}"
+            if [ -z "$TARGET_VERSION" ]; then
+              TARGET_VERSION="$STABLE_TAG"
+            fi
+          else
+            TARGET_VERSION="${REF_NAME#v}"
+          fi
+
+          if ! printf '%s' "$TARGET_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Invalid version '$TARGET_VERSION'. Expected semantic version like 1.1.1."
+            exit 1
+          fi
+
+          if [ "$TARGET_VERSION" != "$STABLE_TAG" ]; then
+            echo "::error::Target version ($TARGET_VERSION) does not match readme.txt Stable tag ($STABLE_TAG)."
+            exit 1
+          fi
+
+          if [ "$TARGET_VERSION" != "$PLUGIN_VER" ]; then
+            echo "::error::Target version ($TARGET_VERSION) does not match plugin header Version ($PLUGIN_VER)."
+            exit 1
+          fi
+
+          echo "version=$TARGET_VERSION" >> "$GITHUB_OUTPUT"
+          echo "Validated release version: $TARGET_VERSION"
+
+      - name: Check WordPress.org SVN credentials
+        id: creds
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -n "$SVN_USERNAME" ] && [ -n "$SVN_PASSWORD" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SVN_USERNAME and/or SVN_PASSWORD repository secrets are not set; skipping WordPress.org SVN deploy."
+          fi
+
+      - name: WordPress.org Plugin Deploy
+        id: deploy
+        if: steps.creds.outputs.configured == 'true'
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        env:
+          SLUG: companion-for-senja-store
+          ASSETS_DIR: .wordpress-org
+          VERSION: ${{ steps.meta.outputs.version }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+
+      - name: Upload built plugin ZIP artifact
+        if: steps.deploy.outputs.zip-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: companion-for-senja-store-${{ steps.meta.outputs.version }}
+          path: ${{ steps.deploy.outputs.zip-path }}
+
+      - name: Attach ZIP to matching GitHub Release (if release exists)
+        if: >-
+          steps.deploy.outputs.zip-path != '' &&
+          !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event_name == 'push' && github.ref_name || format('v{0}', steps.meta.outputs.version) }}
+          ZIP_PATH: ${{ steps.deploy.outputs.zip-path }}
+        run: |
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" "$ZIP_PATH" --clobber
+            echo "Attached $ZIP_PATH to GitHub Release $TAG_NAME."
+          else
+            echo "No GitHub Release found for $TAG_NAME; skipping release asset upload."
+          fi

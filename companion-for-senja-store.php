@@ -1,16 +1,17 @@
 <?php
 /**
- * Plugin Name: Companion for Senja Store
- * Plugin URI:  https://github.com/arramuse-lab/SenjaStore-WordPressTheme
- * Description: Companion plugin for the Senja Store WordPress theme by Arramuse Lab. Adds JSON example content upload/import, Technical SEO & Schema.org JSON-LD, Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP), and optional WordPress head cleanup.
- * Version:     1.2.3
+ * Plugin Name: Digitaluna SEO Commerce
+ * Plugin URI:  https://github.com/arramuse-lab/Digitaluna-SEO-Commerce
+ * Description: Technical SEO, Schema.org JSON-LD, WooCommerce Product SKU search & variant schema, Agentic Browsing (/llms.txt, /.well-known/ard.json, WebMCP), head cleanup, and starter content import for WooCommerce & WordPress storefronts.
+ * Version:     1.1.1
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author:      Komara
- * Author URI:  https://arramuse-lab.github.io/SenjaStore-WordPressTheme/
+ * Author URI:  https://github.com/arramuse-lab
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: companion-for-senja-store
+ * Domain Path: /languages
  *
  * @package Companion_For_Senja_Store
  */
@@ -19,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COMPANION_SENJA_VERSION', '1.2.3' );
+define( 'COMPANION_SENJA_VERSION', '1.1.1' );
 define( 'COMPANION_SENJA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COMPANION_SENJA_URL', plugin_dir_url( __FILE__ ) );
 
@@ -69,7 +70,7 @@ function companion_senja_module_defaults() {
 /**
  * Determine whether an optional module is enabled.
  *
- * Modules can be toggled from Appearance > Senja Store Importer, or forced with the
+ * Modules can be toggled from Appearance > Digitaluna SEO Commerce, or forced with the
  * `companion_senja_module_enabled` filter.
  *
  * @param string $module Module key: seo, sku_search, agentic, or head_cleanup.
@@ -82,7 +83,7 @@ function companion_senja_is_module_enabled( $module ) {
 	$enabled  = isset( $modules[ $module ] ) ? (bool) $modules[ $module ] : false;
 
 	/**
-	 * Filter whether a Companion for Senja Store module is enabled.
+	 * Filter whether a Digitaluna SEO Commerce module is enabled.
 	 *
 	 * @param bool   $enabled Whether the module is enabled.
 	 * @param string $module  Module key.

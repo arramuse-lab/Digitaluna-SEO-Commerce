@@ -1,0 +1,24 @@
+name: Update WordPress.org Assets & Readme
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update-assets:
+    name: Sync .wordpress-org assets & readme.txt
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: WordPress.org Plugin Readme/Assets Update
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SLUG: companion-for-senja-store
+          ASSETS_DIR: .wordpress-org
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

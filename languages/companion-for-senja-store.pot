@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Companion for Senja Store 1.2.3\n"
-"Report-Msgid-Bugs-To: https://github.com/arramuse-lab/SenjaStore-WordPressTheme/issues\n"
-"POT-Creation-Date: 2026-12-06 18:46+0000\n"
+"Project-Id-Version: Digitaluna SEO Commerce 1.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/arramuse-lab/Digitaluna-SEO-Commerce/issues\n"
+"POT-Creation-Date: 2026-12-11 08:25+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -38,80 +38,80 @@ msgstr ""
 msgid "Your email address (not published)"
 msgstr ""
 
-#: includes/importer.php:23 includes/importer.php:24
-msgid "Senja Store Importer"
+#: includes/importer.php:24 includes/importer.php:25
+msgid "Digitaluna SEO Commerce"
 msgstr ""
 
-#: includes/importer.php:216
+#: includes/importer.php:217
 msgid "Senja Store Example Image"
 msgstr ""
 
-#: includes/importer.php:316
+#: includes/importer.php:317
 msgid "The example content file must contain a valid JSON object."
 msgstr ""
 
-#: includes/importer.php:510
+#: includes/importer.php:511
 msgid "You do not have permission to download example content."
 msgstr ""
 
-#: includes/importer.php:517
+#: includes/importer.php:518
 msgid "Unable to read example content template file."
 msgstr ""
 
-#: includes/importer.php:522
+#: includes/importer.php:523
 msgid "Example content template file is invalid."
 msgstr ""
 
-#: includes/importer.php:527
+#: includes/importer.php:528
 msgid "Unable to encode example content template file."
 msgstr ""
 
-#: includes/importer.php:549
+#: includes/importer.php:550
 msgid "You do not have permission to import example content."
 msgstr ""
 
-#: includes/importer.php:565
+#: includes/importer.php:566
 msgid "Built-in example content file is missing."
 msgstr ""
 
-#: includes/importer.php:569
+#: includes/importer.php:570
 msgid "Please choose a .json content example file to upload."
 msgstr ""
 
-#: includes/importer.php:573
+#: includes/importer.php:574
 msgid "File upload failed. Please select a valid .json file and try again."
 msgstr ""
 
-#: includes/importer.php:578
+#: includes/importer.php:579
 msgid "Uploaded file must be between 1 byte and 2 MB."
 msgstr ""
 
-#: includes/importer.php:583
+#: includes/importer.php:584
 msgid "Only .json example content files are supported."
 msgstr ""
 
-#: includes/importer.php:587
+#: includes/importer.php:588
 msgid "Uploaded file could not be verified."
 msgstr ""
 
-#: includes/importer.php:591
+#: includes/importer.php:592
 msgid "Unknown import action."
 msgstr ""
 
-#: includes/importer.php:595
+#: includes/importer.php:596
 msgid "The content example file is empty."
 msgstr ""
 
-#: includes/importer.php:600
+#: includes/importer.php:601
 msgid "Invalid JSON format. Please check the file syntax and try again."
 msgstr ""
 
-#: includes/importer.php:623
-msgid "Senja Store — Example Content & Liquid Glass Setup"
+#: includes/importer.php:624
+msgid "Digitaluna SEO Commerce — SEO Modules & Starter Content"
 msgstr ""
 
-#: includes/importer.php:625
-msgid "Upload a custom JSON content example file or import the bundled starter pages, articles, WooCommerce products, and Liquid Glass presets in one click."
+#: includes/importer.php:626
+msgid "Manage Technical SEO, WooCommerce Product SKU search, Agentic Browsing, and head cleanup modules, or import starter pages, articles, WooCommerce products, and Senja Store Liquid Glass presets in one click."
 msgstr ""
 
 #. translators: 1: pages created, 2: posts created, 3: products created, 4: customizer options applied.

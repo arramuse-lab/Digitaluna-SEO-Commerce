@@ -1,6 +1,6 @@
 <?php
 /**
- * Companion for Senja Store uninstall routine.
+ * Digitaluna SEO Commerce uninstall routine.
  *
  * Removes plugin-owned options and transients. Imported example content, media,
  * and Senja Store theme_mods are user/theme data and are intentionally kept.

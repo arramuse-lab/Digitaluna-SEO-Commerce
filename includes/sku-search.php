@@ -1,6 +1,6 @@
 <?php
 /**
- * Companion for Senja Store: WooCommerce Product SKU Search & Variant Schema.
+ * Digitaluna SEO Commerce: WooCommerce Product SKU Search & Variant Schema.
  *
  * - Enables searching WooCommerce products and variations directly by SKU
  *   using native WooCommerce data stores (zero direct SQL queries)

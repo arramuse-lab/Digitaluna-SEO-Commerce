@@ -1,6 +1,6 @@
 <?php
 /**
- * Companion for Senja Store: Optional WordPress head & emoji cleanup.
+ * Digitaluna SEO Commerce: Optional WordPress head & emoji cleanup.
  *
  * Removes legacy head links and core emoji assets to reduce Total Blocking Time
  * and document payload size.

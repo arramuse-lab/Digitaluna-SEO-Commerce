@@ -1,6 +1,6 @@
 <?php
 /**
- * Companion for Senja Store: Technical SEO, Open Graph, and Schema.org JSON-LD.
+ * Digitaluna SEO Commerce: Technical SEO, Open Graph, and Schema.org JSON-LD.
  *
  * Outputs clean JSON-LD matched to page intent (Organization / OnlineStore,
  * WebSite with SearchAction, BlogPosting, WebPage / AboutPage / ContactPage,

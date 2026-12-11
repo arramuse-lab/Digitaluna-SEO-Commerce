@@ -1,12 +1,13 @@
 <?php
 /**
- * Companion for Senja Store: Dashboard Upload & Import Example Content.
+ * Digitaluna SEO Commerce: Dashboard Module Controls & Example Content Importer.
  *
- * Registers Appearance > Senja Store Importer with:
+ * Registers Appearance > Digitaluna SEO Commerce with:
  * - Upload Content Example (.json) importer (sanitized & idempotent)
  * - One-click built-in example content import
  * - Downloadable JSON example template
  * - Quick link to Liquid Glass & Color Customizer options
+ * - Per-module enable/disable switches
  *
  * @package Companion_For_Senja_Store
  */
@@ -16,12 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Register the Appearance > Senja Store Importer admin page.
+ * Register the Appearance > Digitaluna SEO Commerce admin page.
  */
 function companion_senja_add_admin_menu() {
 	add_theme_page(
-		esc_html__( 'Senja Store Importer', 'companion-for-senja-store' ),
-		esc_html__( 'Senja Store Importer', 'companion-for-senja-store' ),
+		esc_html__( 'Digitaluna SEO Commerce', 'companion-for-senja-store' ),
+		esc_html__( 'Digitaluna SEO Commerce', 'companion-for-senja-store' ),
 		'edit_theme_options',
 		'companion-for-senja-store',
 		'companion_senja_render_admin_page'
@@ -537,7 +538,7 @@ function companion_senja_handle_download_example() {
 add_action( 'admin_post_companion_senja_download_example', 'companion_senja_handle_download_example' );
 
 /**
- * Process POST submissions on the Appearance > Senja Store Importer page.
+ * Process POST submissions on the Appearance > Digitaluna SEO Commerce page.
  *
  * @return array|WP_Error|null Result summary, error, or null if not submitted.
  */
@@ -604,7 +605,7 @@ function companion_senja_process_admin_import_request() {
 }
 
 /**
- * Render the Appearance > Senja Store Importer dashboard page.
+ * Render the Appearance > Digitaluna SEO Commerce dashboard page.
  */
 function companion_senja_render_admin_page() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
@@ -620,9 +621,9 @@ function companion_senja_render_admin_page() {
 	$has_wc        = class_exists( 'WooCommerce' );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Senja Store — Example Content & Liquid Glass Setup', 'companion-for-senja-store' ); ?></h1>
+		<h1><?php esc_html_e( 'Digitaluna SEO Commerce — SEO Modules & Starter Content', 'companion-for-senja-store' ); ?></h1>
 		<?php settings_errors(); ?>
-		<p><?php esc_html_e( 'Upload a custom JSON content example file or import the bundled starter pages, articles, WooCommerce products, and Liquid Glass presets in one click.', 'companion-for-senja-store' ); ?></p>
+		<p><?php esc_html_e( 'Manage Technical SEO, WooCommerce Product SKU search, Agentic Browsing, and head cleanup modules, or import starter pages, articles, WooCommerce products, and Senja Store Liquid Glass presets in one click.', 'companion-for-senja-store' ); ?></p>
 
 		<?php if ( is_wp_error( $result ) ) : ?>
 			<div class="notice notice-error is-dismissible">

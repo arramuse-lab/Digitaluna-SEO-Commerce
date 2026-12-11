@@ -1,6 +1,6 @@
 <?php
 /**
- * Companion for Senja Store: Agentic Browsing & WebMCP.
+ * Digitaluna SEO Commerce: Agentic Browsing & WebMCP.
  *
  * Implements:
  * - Dynamic /llms.txt Markdown site summary (llmstxt.org v2 specification)
