@@ -1,4 +1,4 @@
-=== Digitaluna SEO Commerce ===
+=== Digitaluna SEO Commerce - Maximize SEO On-Page & Off-Page Online Store ===
 Contributors: arramuse
 Tags: woocommerce, ecommerce seo, on-page seo, product schema, sku search
 Requires at least: 6.4
@@ -8,11 +8,11 @@ Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-On-Page SEO for WooCommerce & ecommerce: Product/Category SEO, live SERP preview, 0-100 score, ProductGroup Merchant schema, facet control & SKU.
+Maximize On-Page & Off-Page SEO for WooCommerce: Product/Category SEO, SERP preview, 0-100 score, ProductGroup Merchant schema, facets & SKU search.
 
 == Description ==
 
-**Digitaluna SEO Commerce** (WordPress.org slug: `companion-for-senja-store`) is a purpose-built, lightweight **On-Page SEO plugin for WooCommerce and WordPress ecommerce websites**, engineered around Google Search Central Ecommerce documentation and Search Engine Journal's Ecommerce On-Page SEO principles.
+**Digitaluna SEO Commerce - Maximize SEO On-Page & Off-Page Online Store** (WordPress.org slug: `companion-for-senja-store`) is a purpose-built, lightweight **On-Page & Off-Page SEO plugin for WooCommerce and WordPress ecommerce websites**, engineered around Google Search Central Ecommerce documentation and Search Engine Journal's Ecommerce SEO principles.
 
 It works seamlessly with any WooCommerce or WordPress theme, uses zero React/SPA overhead, zero external API calls, and zero telemetry, and lets you switch every module on or off independently under **SEO Commerce**.
 
@@ -35,7 +35,7 @@ This plugin does not contact any external service, does not track users, and doe
 
 == Installation ==
 
-*Tip: See **Screenshot 6** in the Screenshots section for a visual step-by-step installation walkthrough inside the WordPress Admin dashboard.*
+*Tip: See **Screenshot 10** in the Screenshots section for a visual step-by-step installation walkthrough inside the WordPress Admin dashboard.*
 
 = Minimum Requirements =
 
@@ -101,7 +101,11 @@ All plugin options, cached transients, and plugin-owned SEO post/term metadata a
 3. Google Merchant Listings & ProductGroup Variant Schema — configure ProductGroup variable product markup, default Brand, Item Condition, MerchantReturnPolicy, and OfferShippingDetails.
 4. Crawl, Faceted Navigation, Out-of-Stock, XML Sitemap & Image Auto-ALT Controls — prevent crawl-budget waste on filter/sort URLs, auto-noindex empty categories and Cart/Checkout, align Core XML Sitemaps, and fill missing product image ALT text.
 5. Product Category On-Page SEO & Bottom Buying Guide Editor — custom Focus Keyword, SEO Title, Meta Description, Canonical, noindex, and page-1 Bottom SEO Description rendered below the WooCommerce product grid.
-6. Installation Walkthrough — step-by-step guide to installing via WordPress.org Plugin Directory, ZIP upload, or WP-CLI, activating the plugin, and completing initial ecommerce SEO setup.
+6. SEO Commerce — Active Modules & Live Discovery Endpoints: toggle all 6 On-Page & Off-Page modules independently with 5-plugin Auto-Yield protection and live /wp-sitemap.xml, /llms.txt, and /.well-known/ard.json discovery links.
+7. Product Identifiers (Brand, GTIN/EAN/UPC/ISBN, MPN, Item Condition) & Indexation / Same-Site 301 Redirect Controls — paired with verified Product Image Auto-ALT and Mobile Google SERP preview.
+8. WooCommerce Products Catalog — live server-side 0-100 SEO Score column, Focus Keyword labels, noindex/301 discontinued status tags, and product photo thumbnails at a glance.
+9. Live WooCommerce Storefront & Google Merchant Rich Results — product catalog photography, instant Native SKU Search (zero direct SQL), page-1 Bottom Category SEO Buying Guide below the product grid, and ProductGroup & Open Graph discovery signals.
+10. Installation Walkthrough — step-by-step guide to installing via WordPress.org Plugin Directory, ZIP upload, or WP-CLI, activating the plugin, and completing initial ecommerce SEO setup.
 
 == Changelog ==
 

@@ -2,10 +2,10 @@
   <img src=".wordpress-org/banner-1544x500.png" alt="Digitaluna SEO Commerce — On-Page SEO Built for High-Converting Ecommerce Stores" width="100%">
 </p>
 
-<h1 align="center">Digitaluna SEO Commerce</h1>
+<h1 align="center">Digitaluna SEO Commerce - Maximize SEO On-Page &amp; Off-Page Online Store</h1>
 
 <p align="center">
-  <strong>On-Page SEO Built for High-Converting Ecommerce Stores</strong><br>
+  <strong>Maximize On-Page &amp; Off-Page SEO for High-Converting WooCommerce &amp; WordPress Online Stores</strong><br>
   Product &amp; Category SEO, live Google SERP preview, 0–100 score, Google Merchant Listings &amp; <code>ProductGroup</code> variant schema, faceted crawl control, XML sitemap alignment, automatic image ALT, and native WooCommerce SKU search — zero bloat.
 </p>
 
@@ -87,7 +87,7 @@
 
 ## Installation
 
-![Digitaluna SEO Commerce — Visual Installation Walkthrough](.wordpress-org/screenshot-6.png)
+![Digitaluna SEO Commerce — Visual Installation Walkthrough](.wordpress-org/screenshot-10.png)
 
 ### Minimum Requirements
 - **WordPress:** 6.4 or higher (tested up to 7.1)
@@ -132,9 +132,17 @@
 | --- | --- |
 | ![Merchant Schema Settings](.wordpress-org/screenshot-3.png) | ![Crawl, Facets & Stock Settings](.wordpress-org/screenshot-4.png) |
 
-| Product Category SEO & Bottom Buying Guide | Installation Walkthrough |
+| Product Category SEO & Bottom Buying Guide | Active Modules & Live Discovery Endpoints |
 | --- | --- |
-| ![Product Category On-Page SEO](.wordpress-org/screenshot-5.png) | ![Installation Walkthrough](.wordpress-org/screenshot-6.png) |
+| ![Product Category On-Page SEO](.wordpress-org/screenshot-5.png) | ![Active Modules & Endpoints](.wordpress-org/screenshot-6.png) |
+
+| Product Identifiers, 301 Redirect & Mobile SERP | Products Catalog — Live SEO Score Column |
+| --- | --- |
+| ![Product Identifiers & 301 Redirect](.wordpress-org/screenshot-7.png) | ![WooCommerce Products SEO Score Column](.wordpress-org/screenshot-8.png) |
+
+| Live Storefront, Native SKU Search & Rich Results | Installation Walkthrough |
+| --- | --- |
+| ![Live Storefront & Rich Results](.wordpress-org/screenshot-9.png) | ![Installation Walkthrough](.wordpress-org/screenshot-10.png) |
 
 ---
 
